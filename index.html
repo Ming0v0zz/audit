@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="审计">
+<meta name="theme-color" content="#07090b">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAVkklEQVR42u2da2xd1ZXH/2vvfe7TjzgJ0JDYIZkykGDSZmypKqNRoNOSzjBDPgxGlVAElBmYER2qqqOqFaN6LFG1H6ZSK7Uf6ChF1GU6wkgdqKpS+kgy7UCZOq1IQpIWCsQmOGkeTnx9X+ecvdd8OPfaTkjwte+1fR/rLzkR5tzLZt/fXWetddZei7DUYhD2DWrcOmRB4PKvN7w4kKSORB+1xd+HXHAXjEpw6NpJ0UdmrxLVtQhgxz8nozIIXQEp7xmeLp7kqcKBt28Zyc/HwBItaalAHlQYOUK4e8SWf7X+9Yeu1ybcCVA/58PbCOhWaY+YAYo2B5wPBZRGYjppQIpQ/gxdNmAGxilp9gI8akPz4xPvf/y1mRc8PaAxsJVBQ64xgOZBBRwhUATyhrEHVhtWu13odsHxh1WblwADnA/BvgWYHYiiby0zgUgJJg2ky3x+FNOgpAEIcNNBAYpeUkY9G5Ibfrtnz7no2gEN1B7s2gHNIGBAlUFef+yBbdrwZ4noo5Q013LgwPkAcGxBxGDWICIhoikhZxBZMBMUaUp6IE+B8+E7zPxTG9JXT9y45+As2COuVq5IbYDiAT0D8qH7P6BT9Gkw7lFJE+NcCA6sjXwKKBAE4paCGwyCAzPI05pSBi4f+iA8ZXP89RM3P/HKpQytHNBzrPLm0YHOoL39YdIYUknPuKkiwLCAQCyaAzfgQNCqIw6XD0K2GPQymW++0T9yoRbWevGg8aAq+z89R+69A0Z9Q3XErnOTRTBzSER6SYNOUYM7JWyJyKiuONyU/xZC96mxrU/+8FK2lgfo0u1h69MDsWxf+79QTH+JfQsu2hACsmhBNpstxbWhmAb79tH0gcy/H7l7xF+sC0KLhXnd6O4eb5V5XHfEP27PFkIwK8lQiKrIlDi9JmHsVPH54Hz40ET/8NhioF4Y0LzDgPaH3Qd296vVsR+RUWtdxg9BZORTEdUA7FC1xwyH7ow75//VeN/waJm52gNdhvng7n7VFnsBoC4uBAKzqOZQU8IzAE+6af/28W0Lg7oyF2Hv4MUwM7q4EFqBWVRzERkuhBaMLtUWe6H74O5+0P4QewcrYm1+C13yY7oP7u6ntPcTIlrFBWtB0LL7oiUMFy0ltGbm85wNPhZZ6vl96ve20DyoyjCrttgLBIFZtFyWGpoL1hJo1aylHrFRacViLHQpF9gzes86WhV/FYq6OB84KCWZDNHyyTlHSU/B8SSfL9401v/UxHvlqdUVzD1h5Ahh9EEP7bEnKK67XCEMBWbRsksp5QphSHHdhfbYExh90MPIEYqeUlfscuzQuHvEbkwXP6dXJ3a6jB+SBICiFYsTybiMH+rViZ0b08XPRSXJO3RlQO+NUiQbDt23k9rjj9mz+UCyGaJ6yH7Ys/mA2uOPbTh0384o87HDvLcPzSBgkNYcG0+nyR0mT3Vz0TEI4mqI6iHz4SiuiAM3nmXVe/bG7iwwxHOLmS4Gdd+gBg25VGgfUZ2JHi5aKzCL6ijzobhorepM9KRC+whoyGHfoL68heZBBQzxxsO7b+S4OQzHUaGflH6K6stKMxQYikDFsPd47/AxYJDKWY851vcmAoGdpi+otKeY2QnMojq00sTMTqU95TR9IXI3bqKLLXTZOv/+gRtZuYMIWUpARfVvqw1Zcmrb8T/dM2OlFQAM4AiBwByGn1dpz7BjJ/slqmuaHTuV9gyH4edB4AEcochCMwgE3vjbe1dxUv2ONF3FgYO4G6J696XJU2DLpynvbji+/cnzYJDqO/CgAYM4hd2qI3a18634zqKG8KWdb53qiF3NKewGg/oOPGjUgb51FgRmi7s4dCydBUQNwzQROHTMFneBwAf61lkCgHWHd/fEEt5RDl0SDuJuiBrG7YACyKi8Xwi2TPQOjykA8LTaRWkvBSupOlFjuR2w7CjtpTytdgGAKtWXfjjqdiNtEkUNBzWDmSOGB5XaASgwbuG8JUAK90UNJ815S2DcsgNQ6s3Db30IcXMN+5al15yoESND9i0jbq558/BbH1JE3EOeSpTMtkjUgMEhM3kqQcQ9irW6kxiYaYkqEjWelWZigLW6UwFISF5D1ATBIQAkFAPtcGKcRQ0ux2CgnXqO3ceSrBM1i5VWArOoeYJDyPEqUXNJgBYJ0CKRAC0SCdAikQAtEqBFouaQ9KxbLjEA5uin3MRVSg4E6IaS4whkAmAUKFEaEZwLwJYhJQcCdJ1bYQbKHU0MgVIeKKYAy7Cn8yj++iSKo6dQ+N930P5AL9J3bIK74ANaTLUAXU+yDCgCxTUoHm2pmyrCP3QGxQOnUHh5Av4rpxFOZOewz0jdvlGiGAG6zvxiTVCdcXAuQDiWQfGV0yi+fBKFX59E8IfzuKhWhgAoAggojp5C/hcnkLytG5zxo9+LBOiVhpmnfZz72m9Q/NUE/GPnwPlLxumV3QlXckksz/xuas9hJG/dIHtZQ8kNr0qfmRIGuR++geJv/xjBrCgCtmxxbQniuSfcLAMEFH55AsX/OwlKexIgCtArLAIQMlRXAp0Pf3DWGrsSwPMBqqJrp554FaQJUsYrQNfB7hHctI/UX/ZAX5UqWd4KfeGSlc7/5DiKh86AUkastABdB1bad9Dr0kj/zeaF76gicOAw/Z/HQHEtVlqArg+oOXBI3bl51uWoVKWcdfa5PyB484JA3ZJZDgbgXF2tx2V8xLauQbx3LYqvnJ7xjysJKqEJbspH9rk3sOqR7XDZPMgo1AXZSjXc43nTaDCTp0DpeH2tyzLU6jja7tkSAU0L/IISkP3+6+h8+IMw16TADnUBkpv2gZAbCurGAdoxKGngHz6Lqf84GAVf9dLsiQEYBXeuMBvwLeD/CwCC1ybxx/ueh+qMA6FbOYio/CUjrPrMn8F0t4N9W3mwK0AvzDqHJ7PI/uCNpvT/8nvH62o9HfffBGzqAIpoGCvdkC4HNNWXhZ5r2mwVa9I0x0SusIVWBJjGy483ZlBYyuHWF9A1WIvllQ8Gy0DXwVIWFcdCJGoiCdAiAVokEqBFIgFaJBKgRS2s1jixUjr21NKyLEA3jaTOWCx0U6j0NDF5azfi/dfMHpFqFTGDtILL+Mh85wg4dAJ0w0cIFkjtvA6d//zBqHhoKXtgLOZGQEsMdEwjPJFF5r+OzRY9sQDd2IYqF8CdK8BNFpcWaF3y1SutTOPo7CEvVXFdCWh3vtgyBwdaJyjUc36WApy4xrl/ewnFV06DPF3RIVn2LTo+2Yv0312/NL05Sq0WWqkzk/TlqBU4RPBfPQv/4JkFvTScyIIMQeb4CtD1F4MmzezdYL40Weka8pScI2x5oKnCYKrS62olV+rHQZjf5Shfw8u8ZzRPdFr+90QC9PLc3nm21/K893OeBa3VvaLAzVPjzBf99a5uTwJ07QM7VwgR612La77z8YotCDuGt6kDLhu0XkNEInDooFbFcc0TOwFbGhpc/oPnsjz3n6OTu2ZDO9h3DbVvjQP0TOutOBI7uiuP1oiAoo0sVCs+/maAYgqJv1j/brdiHo/M5cOGu7s1lstRgpoD/7IfHF9h80mVfMKlelBW7me3mM++3JF0qWotSg9S3AX/ypeUa134MoGruBzLEdzQZX+vU7GVscKlFgswC/+PU8JErQscrxhALhc2TZzR+Gk7BshE3Yf++Jn94EKpXoOXeRGK4L96rvIgtHRN5rtHUXjxnZXrfaGA1Y9+qOH6bzQv0OXgx3fI/ejNuvmSVXpN8NokgtcmV3S57pHts0agweOM5nmwQgC1x8C5YOUKcBaTV16pWu3yHs1tzi4uR52pHFw1UkXZSvmuTVp1J0ewRAK0SCRAi0QCtEgkQItaWK1dD13rbBXXwTpYgG5dsaxDgG4Gq1xqnL72a7fCbOoEilU+8mUG4hrnvvDLyocGla7p+Pub0faJG8BTVZ4pdA7UmcDkY7+KJgEoask68Na10AR4W1YjtmVN9f06SsVJ1OZV7kKUrjHr2xDvuxruXJUn0q2DWpOE6oovjTslQDeAx5ELwdmgJkDPlJAudA2+A08H4GxQNdAcN7OndMTlaEEpuvin2vdazFsQarMGJunhB0nbicRCN1mWoxYDcqp5fU3XIOmS1gbaqKgvRqiqDwq9RY4R1hRNxy2Pq6viXkuebvgCfQG6CrnJAuzp/Owpl2qATpjoIO5CDWs2gD2dgzvvVx8UWgYXQwG65dwMRH0qTj/005qe4+NM6SBqJdmO0jUXHj8YtbqtgbtARNF87krXIEA3F9juQnHll5ELYHOBRHMCdA1E5T+4Nm+2GCtbD2sQoJvJ/eBavlljrqGJJHlokQAtEgnQIpEALRJJUFi5NIFq+GSNrVtUoxlStVwDt3Smo7WBtgxe6cyA4yt2TRUJ0POrfGJFE9o/2Qt9dQqotnc0A/AUMk8dRfjW1IJOrCQ/uhHJP782qsmuag0MSnmYfub38A+flRMrrehutN+7FbGb1oBzNajlSBkU/uftCOgFnFhJ7tiAVZ/tq34oqHVQa1LRJK7DZ+XESivKTRaj4qQaHcGqqjhpsvojWOwgxUktHxQaBZgalI+aRZaPqmgNZKosHyWU1tDa5aOSthMJ0CKRuBz1qKY7giVAtzTQFFOgeGnQfLU+dFwv7j0MgeI6en1VQSEWvwYBusGtMkonVv7xZ6CErk2+VlGUsisBXsmXAACmvnUI2e+/DtgazJzTCuF4pvI1CNDNBXbwh/NL+qWp5Bp7Kgt7KrsyaxCgmy0krvHtmRcxNIhq3ByGuaV96dYGuh5uyy0OYM1tlGyBSIAWiQRokUiAFokEaJEALRIJ0CJRvam1hwZ9/TZ4mzqjovgqhwZR3ODM538Bv9KhQZoAy+j4hxoNDbIM6ozPDg0qvb8A3UJgezd01XRokFrI0KDyB3BtG+LbazE0yEKtSc0ODRIL3STWl+YBimb/5kIIztVoaBDzop48su+iwUW5GgwNSgSAK1n/+d6r3B9SN9dcluYCOuT564J5zrVU46FBi/0S1mpokKboi2EXMJHLclO5Js0DNCGaE6jx3t1pyz50TDVX7TARuBAidcdmmOs6o/OFlTScIYJak4ygboLziKYZQGbroNpjWPffd1Ze6EOA6kqAfdscYCsC5y3Su/4EbXddvzCPaToAh64pXI/msNAcfaBmXXphLwtdc1W6UdQWgRfRjqxZ/Oim8qHZtwu+TTed5AhWM1moFh+jKpInhSIBWiQSoEUiAVokWjDQEkeJmiYpAChm/EwlDQBY2RFRg8qqpAEzfmYIyLR67rJ29zuqrDAImL1GUo0123sCMgZAQfpC1EY87Vde7FO6JqrFlr2rfvMBAAVD1j3HhE+AmcRaLN53g2Wk/nozvPd3AZ6evzBIEbhoEetdCy46gboqmJmYALLuOcNMYwhcAURx2ZnFAk3g0KHjnz4AWmBNMxds9fXYsv/EgSuAacxs6r3u5TePvnWK4mYjF0Ou6eC+VjMUGX8RhUHiR1dpnZnihrgYntrUe93Laj/gQHiRkpol01HDoLDSH4G56gwHJTWD8OJ+wCnQkAPwEogILJ6cqOGCwfI44JdAQ04BQGDds5wNctCkVn60qkhUMcwMTYqzQS6w7tnIg+NBNdE7POZ8O0opD4iOWYpEjSBHKQ/Ot6MTvcNj4EGl+g5MaDCINJ4ho4hZDLSoYeJBkFFEGs+AQX0HJnTkNxN442/vXcVJ9TvSdBVHs6/FnxbVtbtBngJbPk15d8Px7U+eB4MUCDzAA/r49ifPw7rnKW2ImcXtENW7dXaUNgTrnj++/cnzAzygQWAFACPYymAQGfMVlw1CUiRlpaK6FilSLhuEZMxXwKARbOUoKAQQpe6eVsdv2HOUA/s91REjBoeybaI69TZC1REjDuz3jt+w5yjwdDn9PLfA/1UGg5TlL7ts4IgkhSeqU9+ZSLls4JTlL0fPTl6d4XQWaBpy2Deoj988fJSL7ouqM6EAlieHonoj2qrOhOKi++Lxm4ePYt+gLltn4NIaLwYBg7Tm2Hg6Te4weaqbi45BclRLVBfW2VFcEQduPMuq9+yN3VlgiEG4jIWO8Gbs26fObvl2xgV4kOKGoKS+Q1QnUrAUN+QCPHh2y7cz2LdPzYX53RZ65puww4D2hxuP3vuoWpt6zJ7OhSAysqOilbPOHOqrUsadyf3r8S1PfqnM6LuyH1cw7YSRAYXNXaqnPfiBSpmdNuOHJFCLVoRlDnV7zLhc+OOxjPe3eGPSYWDEXWqd3+1yzHU9BrYy+r8VIOPfz0U7qRLGwDl54CJaXjnnVMIYLtpJZPz70f+tAANb+XIwXxnoctaDB9VY/1MTLhfcDmCSEp4Ci08tWrYg0FLCUwAmXS64faz/qQnwoJqb1ajM5bjoTQc0aMR2H9zdT2nvJ0S0igvWgqBlx0VLC7PWzHyes8HHxrcNj5ZZfO+4cT7RiMXeQTO+bXiUs8HHAExSXGux1KIlhTmuNYDJGZj3Dpr5YK7MQl+S+eg+uLtftcVeAKiLC4FkP0Q1z2ZQwjMAT7pp//bIMl8+o7E4Cz2D/v4QvMOMbxsedZP+7SA+o9pjBiw1H6LawazaYwbEZ9zkwmFeGNAzUA/o8b7hUf+s3+eK4fN6bdIACCElp6LFg+wAhHpt0rhi+Lx/1u8b7yv7zPsXZDAX/kibRix4QE/0D4+1/WZ6l8v4j6o2z1Bcq5K1loImUeXeMnNIca1Um2dcxn+07TfTuyb6h8cqCQCr86HftZTZ9EnPkXvvgFHfUB2x69xkEcwcEpGG9AMSXckmM1siMqorDjflv4XQfWps65M/vJSt5QM6+n4RMKBAI3bz6EBn0N7+MGkMqaRn3FQRpUyIkuNcorI9RtQHRquOOFw+CNli0MtkvvlG/8gF8IAGLv8EcHmAnlno7O1h/aH7P6BT9Gkw7lFJE+NcCA6sBRHAAndLQkxwYAZ5WlPKwOVDH4SnbI6/fuLmJ165lKFqRDVc+Iy1BoD1xx7Ypg1/log+SklzLQcOnA8AxxZEDGYtbcea16EAkQUzQZGmpAfyFDgfvsPMP7UhffXEjXsOzoBcpVVeGqDn+tY4QmWwN4w9sNqw2u1CtwuOP6zavAQY4HwYzRVkdiAq9ZZlAsl5xobLUFzy+VFMg5IGIMBNBwUoekkZ9WxIbvjtnj3nZkHeyov1lZcP6Llgjxwh3D17G1n/+kPXaxPuBKif8+FtBHSrtEdcGjPNjqNOnKKGESUNSBHKn6HLBszAOCXNXoBHbWh+fOL9j78284KnB3RUXDS0JGnepb/lMwj7BjVuHbJzbysbXhxIUkeij9ri70MuuAtGJTh07aToI5L4axSaAXb8czIqg9AVkPKe4eniSZ4qHHj7lpH8fAwshf4fnesd/8P5wa4AAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>审计</title>
+<style>
+:root{
+  --bg:#07090b;
+  --text:#ffffff;
+  --muted:#98a2ad;
+  --muted2:#5e6873;
+  --accent:#1ed760;
+  --accent2:#1fdf64;
+  --bad:#ff6b6b;
+  --glass:rgba(255,255,255,.055);
+  --glass-border:rgba(255,255,255,.09);
+  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-feature-settings:"tnum";
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+  -webkit-user-select:none;user-select:none;
+  font-size:15px;line-height:1.5;
+}
+
+/* 通用点击反馈 */
+button,.act,.opt,.chip,.card,.btn,.mmbtn,.prevbtn,.mm-toggle,.backbtn{
+  transition:transform .09s cubic-bezier(.2,.8,.3,1), background-color .16s ease,
+             color .16s ease, border-color .16s ease, opacity .16s ease;
+  cursor:pointer;
+}
+button:active,.act:active,.opt:active,.chip:active,.mmbtn:active,.btn:active,.prevbtn:active,.mm-toggle:active,.backbtn:active{
+  transform:scale(.96);
+}
+button:disabled{opacity:.28;transform:none !important;cursor:default;}
+
+#app{height:100%;display:flex;flex-direction:column;max-width:640px;margin:0 auto;background:var(--bg);}
+
+/* 顶部 */
+header{
+  flex-shrink:0;padding:calc(var(--st) + 16px) 20px 10px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(7,9,11,.65);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.055);
+  position:relative;z-index:5;
+}
+header .hl{display:flex;align-items:center;gap:8px;}
+header h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.03em;}
+header .sub{font-size:11px;color:var(--muted);letter-spacing:.01em;}
+.backbtn{
+  display:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);color:#fff;font-size:20px;line-height:1;
+  align-items:center;justify-content:center;padding:0 0 2px;
+}
+
+main{flex:1;overflow:hidden;position:relative;min-height:0;}
+.view{
+  position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;
+  background:
+    radial-gradient(75% 45% at 18% -4%, rgba(30,215,96,.22), transparent 62%),
+    radial-gradient(55% 36% at 86% 2%, rgba(91,157,255,.13), transparent 66%),
+    radial-gradient(45% 32% at 50% 55%, rgba(30,215,96,.05), transparent 72%);
+  background-repeat:no-repeat;
+}
+.view.active{display:block;}
+.pad{padding:0 20px 30px;}
+
+/* 底部导航（两个） */
+nav{
+  flex-shrink:0;display:flex;
+  background:rgba(18,19,22,.72);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,.07);
+  padding-bottom:var(--sb);
+}
+nav button{
+  flex:1;border:0;background:none;padding:8px 0 9px;font-size:10px;font-weight:600;
+  color:var(--muted2);font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+nav button .ic{font-size:18px;line-height:1.15;filter:grayscale(1) opacity(.6);transition:filter .2s;}
+nav button.on{color:#fff;}
+nav button.on .ic{filter:none;}
+
+/* 首页 */
+.hero{padding:4px 0 20px;}
+.hero .cap{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;}
+.bignum{font-size:70px;font-weight:800;line-height:.92;letter-spacing:-.05em;}
+.bignum small{font-size:14px;color:var(--muted);font-weight:600;margin-left:8px;letter-spacing:0;}
+
+.act{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  border-radius:16px;padding:13px 15px;margin-bottom:9px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.act:hover{background:rgba(255,255,255,.085);}
+.act:active{background:rgba(255,255,255,.10);}
+.act .ico{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(30,215,96,.14);
+  border:1px solid rgba(30,215,96,.25);
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  flex-shrink:0;
+  transition:transform .12s cubic-bezier(.2,.8,.3,1.2);
+}
+.act:hover .ico{transform:scale(1.08);}
+.act:active .ico{transform:scale(.86);}
+.act .txt{flex:1;min-width:0;}
+.act .t{font-size:15px;font-weight:700;letter-spacing:-.01em;}
+.act .s{font-size:11px;color:var(--muted);margin-top:3px;}
+.act .arw{color:var(--muted2);font-size:18px;}
+.act.danger .t{color:var(--muted);}
+.act.danger .ico{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);}
+
+.foot{text-align:center;font-size:10px;color:var(--muted2);line-height:1.9;margin-top:24px;}
+
+/* 统计页 */
+.stat-big{
+  border-radius:18px;padding:18px 18px 20px;margin-bottom:10px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  position:relative;overflow:hidden;
+}
+.stat-big .sb-ico{font-size:22px;margin-bottom:8px;}
+.stat-big .sb-t{font-size:12px;color:var(--muted);font-weight:600;}
+.stat-big .sb-v{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:4px;}
+.stat-big .sb-v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:6px;letter-spacing:0;}
+
+.panel{
+  border-radius:18px;padding:18px;margin-top:4px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.p-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;}
+.p-head span{font-size:13px;font-weight:700;}
+.p-head b{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--accent);}
+.p-head b::after{content:"%";font-size:12px;font-weight:600;margin-left:2px;color:var(--muted);}
+
+.pbar{height:8px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;}
+.pbar i{
+  display:block;height:100%;border-radius:6px;
+  background:linear-gradient(90deg,#1ed760,#7bf0a8);
+  box-shadow:0 0 12px rgba(30,215,96,.45);
+  transition:width .5s cubic-bezier(.2,.8,.2,1);
+}
+.pbar.sm{height:5px;margin-bottom:14px;}
+.pbar.sm i{box-shadow:0 0 8px rgba(30,215,96,.35);}
+.p-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px;}
+.p-row span:last-child{color:var(--muted2);}
+
+/* 背诵 */
+.mm-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 0 10px;}
+.mm-toggle{
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;
+  border-radius:999px;padding:5px 13px;font-size:11px;font-weight:700;font-family:inherit;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.mm-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  border-radius:18px;padding:24px 22px;min-height:240px;display:flex;flex-direction:column;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.mm-card .tag{
+  align-self:flex-start;font-size:10px;font-weight:700;color:#000;background:var(--accent);
+  padding:3px 10px;border-radius:999px;margin-bottom:16px;
+}
+.mm-card .q{font-size:17px;line-height:1.6;font-weight:700;letter-spacing:-.01em;}
+.mm-card .a{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);
+  font-size:14px;line-height:1.75;color:var(--accent);
+}
+.mm-hide{
+  margin-top:16px;padding:30px 0;text-align:center;
+  border-top:1px solid rgba(255,255,255,.09);font-size:12px;color:var(--muted2);
+}
+.mm-nav{display:flex;gap:8px;padding-top:14px;}
+.mmbtn{
+  flex:1;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);color:var(--muted);
+  border-radius:999px;padding:12px 0;font-size:13px;font-weight:700;font-family:inherit;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.mmbtn.primary{background:var(--accent);color:#000;border-color:var(--accent);}
+.mm-tip{text-align:center;font-size:10px;color:var(--muted2);margin-top:16px;line-height:1.7;}
+
+/* 闪卡 */
+#view-swipe.active{display:flex;flex-direction:column;}
+.sw-wrap{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 20px calc(16px + var(--sb));}
+.sw-top{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:2px 0 12px;font-size:11px;color:var(--muted);gap:10px;}
+.prevbtn{border:0;background:none;color:var(--muted);font-size:11px;font-family:inherit;padding:0;flex-shrink:0;}
+.prevbtn:disabled{opacity:.25;}
+
+.bar{height:3px;background:rgba(255,255,255,.09);border-radius:2px;overflow:hidden;flex-shrink:0;margin-bottom:14px;}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s;border-radius:2px;}
+
+.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;}
+.card{
+  width:100%;max-height:100%;min-height:270px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  border-radius:18px;
+  padding:24px 22px;display:flex;flex-direction:column;overflow-y:auto;
+  touch-action:none;will-change:transform;transition:transform .18s ease-out;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 12px 40px rgba(0,0,0,.5);
+}
+.card .tag{
+  align-self:flex-start;font-size:10px;font-weight:700;color:#000;background:var(--accent);
+  padding:3px 10px;border-radius:999px;margin-bottom:16px;flex-shrink:0;
+}
+.card .q{font-size:17px;line-height:1.6;font-weight:700;letter-spacing:-.01em;}
+.card .a{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);
+  font-size:14px;line-height:1.75;color:var(--accent);
+}
+.card .hint{margin-top:auto;padding-top:26px;text-align:center;font-size:11px;color:var(--muted2);}
+
+.sw-actions{flex-shrink:0;display:flex;gap:8px;padding-top:14px;}
+.sw-actions button{
+  flex:1;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);color:var(--muted);
+  border-radius:999px;padding:12px 0;font-size:13px;font-weight:700;font-family:inherit;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.sw-actions button.k0{color:var(--bad);border-color:rgba(255,107,107,.3);}
+.sw-actions button.k2{background:var(--accent);color:#000;border-color:var(--accent);}
+
+.hintfl{
+  position:absolute;top:50%;transform:translateY(-50%);font-size:22px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .1s;
+}
+.hintfl.l{left:22px;color:var(--bad);}
+.hintfl.r{right:22px;color:#1ed760;}
+.hintfl.show{opacity:.95;}
+
+/* 刷题 */
+.chips{
+  display:flex;gap:7px;overflow-x:auto;padding:0 0 14px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none;}
+.chip{
+  flex-shrink:0;font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--text);
+  font-family:inherit;white-space:nowrap;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.chip.on{background:var(--accent);color:#000;font-weight:700;border-color:var(--accent);}
+
+.qmeta{font-size:11px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;}
+.qtext{font-size:17px;line-height:1.55;font-weight:700;margin-bottom:18px;letter-spacing:-.01em;}
+
+.opt{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  padding:13px 14px;margin-bottom:8px;font-size:14px;line-height:1.55;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.opt .k{color:var(--muted);font-weight:800;flex-shrink:0;font-size:13px;}
+.opt.sel{background:rgba(30,215,96,.12);border-color:var(--accent);}
+.opt.sel .k{color:var(--accent);}
+.opt.ok{background:rgba(30,215,96,.16);border-color:var(--accent);}
+.opt.ok .k{color:var(--accent);}
+.opt.no{background:rgba(255,107,107,.14);border-color:var(--bad);}
+.opt.no .k{color:var(--bad);}
+
+.exp{
+  border-left:2px solid var(--accent);padding:2px 0 2px 12px;
+  font-size:13px;line-height:1.75;color:#b3b3b3;margin:16px 0;
+}
+.exp .rs{font-weight:800;display:block;margin-bottom:6px;}
+.exp .rs.ok{color:#1ed760;}
+.exp .rs.no{color:var(--bad);}
+
+.btn{
+  display:block;width:100%;border:0;background:var(--accent);color:#000;
+  border-radius:999px;padding:14px;font-size:14px;font-weight:800;font-family:inherit;
+  margin-top:12px;
+}
+.btn.ghost{
+  background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+/* 完成 */
+.done{padding:56px 24px;text-align:center;}
+.done .big{font-size:52px;font-weight:800;letter-spacing:-.03em;}
+.done .big .u{font-size:16px;color:var(--muted);}
+.done .t{font-size:16px;font-weight:700;margin-top:14px;}
+.done .s{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.8;}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hl">
+      <button id="backBtn" class="backbtn" onclick="go('home')" aria-label="返回">‹</button>
+      <h1 id="hdrTitle">审计</h1>
+    </div>
+    <div class="sub" id="hdrSub"></div>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="pad">
+        <div class="hero">
+          <div class="cap">今日待复习</div>
+          <div class="bignum"><span id="dueNum">0</span><small>张</small></div>
+        </div>
+
+        <div class="act" onclick="go('memor')">
+          <div class="ico">📖</div>
+          <div class="txt"><div class="t">背主观题错点</div><div class="s">先读熟，再遮住答案自测</div></div>
+          <div class="arw">›</div>
+        </div>
+
+        <div class="act" onclick="go('swipe')">
+          <div class="ico">🃏</div>
+          <div class="txt"><div class="t">闪卡复习</div><div class="s">左滑忘了 · 上滑模糊 · 右滑记住</div></div>
+          <div class="arw">›</div>
+        </div>
+
+        <div class="act" onclick="go('quiz')">
+          <div class="ico">✍️</div>
+          <div class="txt"><div class="t">刷选择题</div><div class="s">单选即时判分 · 多选选完确认</div></div>
+          <div class="arw">›</div>
+        </div>
+
+        <div class="act danger" onclick="resetAll()">
+          <div class="ico">🔄</div>
+          <div class="txt"><div class="t">重置进度</div><div class="s">清空闪卡、题目与学习时长</div></div>
+          <div class="arw">›</div>
+        </div>
+
+        <div class="foot">数据保存在本机浏览器<br>清理浏览器数据会导致进度丢失</div>
+      </div>
+    </section>
+
+    <section id="view-stats" class="view">
+      <div class="pad">
+        <div class="stat-big">
+          <div class="sb-ico">🔥</div>
+          <div class="sb-t">今日学习</div>
+          <div class="sb-v"><span id="stToday">0</span><small>分钟</small></div>
+        </div>
+
+        <div class="stat-big">
+          <div class="sb-ico">⏱️</div>
+          <div class="sb-t">累计学习</div>
+          <div class="sb-v"><span id="stTotal">0</span><small>分钟</small></div>
+        </div>
+
+        <div class="panel">
+          <div class="p-head"><span>📊 复习进度</span><b id="stPct">0</b></div>
+          <div class="pbar"><i id="barAll" style="width:0%"></i></div>
+          <div style="height:16px"></div>
+          <div class="p-row"><span>🃏 闪卡</span><span id="stCard">0 / 0</span></div>
+          <div class="pbar sm"><i id="barCard" style="width:0%"></i></div>
+          <div class="p-row"><span>✍️ 选择题</span><span id="stQuiz">0 / 0</span></div>
+          <div class="pbar sm"><i id="barQuiz" style="width:0%"></i></div>
+        </div>
+
+        <div class="foot">学习时长自动累计<br>3 分钟无操作会自动暂停计时</div>
+      </div>
+    </section>
+
+    <section id="view-memor" class="view">
+      <div class="pad">
+        <div class="chips" id="mChips"></div>
+        <div class="mm-top">
+          <span id="mmIdx"></span>
+          <button class="mm-toggle" id="mmToggle" onclick="toggleMask()">遮住答案</button>
+        </div>
+        <div class="mm-card" id="mmCard" onclick="toggleMask()"></div>
+        <div class="mm-nav">
+          <button class="mmbtn" onclick="mmPrev()">‹ 上一张</button>
+          <button class="mmbtn primary" onclick="mmNext()">下一张 ›</button>
+        </div>
+        <div class="mm-tip">先在这里把错点读熟，再去「闪卡」做记忆曲线复习</div>
+      </div>
+    </section>
+
+    <section id="view-swipe" class="view">
+      <div class="sw-wrap">
+        <div class="sw-top">
+          <button id="swPrev" class="prevbtn" onclick="prevCard()">‹ 上一张</button>
+          <span id="swCounter"></span>
+          <span id="swLeft"></span>
+        </div>
+        <div class="bar"><i id="swBar" style="width:0"></i></div>
+        <div class="stage" id="stage">
+          <div class="hintfl l" id="hl">忘记</div>
+          <div class="hintfl r" id="hr">记住</div>
+        </div>
+        <div class="sw-actions" id="swActions">
+          <button class="k0" onclick="doGrade(0)">忘了</button>
+          <button onclick="doGrade(1)">模糊</button>
+          <button class="k2" onclick="doGrade(2)">记住</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="view">
+      <div class="pad">
+        <div class="chips" id="chips"></div>
+        <div id="quizBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="nav-home" class="on" onclick="go('home')"><span class="ic">🏠</span>首页</button>
+    <button id="nav-stats" onclick="go('stats')"><span class="ic">📊</span>统计</button>
+  </nav>
+</div>
+
+<script>
+/* ==================== 数据 ==================== */
+const CARDS = [
+{id:'f-01',chapter:'质量管理',q:'事务所规定业务检查周期为五年，或以「连续合格」为由拉长检查周期。是否恰当？',a:'不恰当。业务检查周期最长不得超过三年，每个周期内应对每个项目合伙人的业务至少选取一项进行检查。'},
+{id:'f-02',chapter:'质量管理',q:'事务所每三年获取一次独立性书面确认函。是否恰当？',a:'不恰当。应当每年至少一次向所有需按职业道德要求保持独立性的人员获取书面确认函。'},
+{id:'f-03',chapter:'质量管理',q:'只要求经理及以上人员签署独立性确认函，其他人员由部门主管合伙人决定。是否恰当？',a:'不恰当。所有需要保持独立性的人员都必须每年至少一次签署，不得按职级区分。'},
+{id:'f-04',chapter:'质量管理',q:'对业务收入排名靠前的合伙人重奖、对质量排名靠后的合伙人罚款。是否恰当？',a:'不恰当。应建立以质量为导向的业绩评价与晋升政策，不得以承接和执行业务的收入或利润作为晋升首要指标。'},
+{id:'f-05',chapter:'质量管理',q:'项目质量控制复核人员由项目合伙人推荐或挑选。是否恰当？',a:'不恰当。如可行，不应由项目合伙人挑选，应由事务所委派。'},
+{id:'f-06',chapter:'质量管理',q:'出现意见分歧时，经首席合伙人和质量控制主管合伙人批准即可出具审计报告。是否恰当？',a:'不恰当。只有意见分歧得到解决后，项目合伙人才能出具审计报告，不得以审批代替解决。'},
+{id:'f-07',chapter:'质量管理',q:'质量控制部监控的内容仅为质量控制制度运行的有效性。是否恰当？',a:'不恰当。监控内容还应包括质量控制制度设计的有效性。'},
+{id:'f-08',chapter:'审计工作底稿',q:'审计工作底稿自财务报表日起至少保存十年。是否恰当？',a:'不恰当。应当自审计报告日起至少保存十年；未完成审计业务的，自审计业务中止日起至少十年。'},
+{id:'f-09',chapter:'审计工作底稿',q:'审计工作底稿的归档期限理解为审计报告日后 90 天。是否恰当？',a:'不恰当。归档期限为审计报告日后 60 天内；未完成业务的，为审计业务中止后 60 天内。'},
+{id:'f-10',chapter:'审计工作底稿',q:'纸质底稿扫描为电子形式归档后，将纸质原件销毁。是否恰当？',a:'不恰当。应当按照规定的保存期限保存纸质工作底稿，不得因电子化而销毁原件。'},
+{id:'f-11',chapter:'职业道德',q:'项目合伙人、项目质量复核人员、其他关键审计合伙人适用同一个冷却期。是否恰当？',a:'不恰当。冷却期分别为：项目合伙人 5 年、项目质量复核人员 3 年、其他关键审计合伙人 2 年。'},
+{id:'f-12',chapter:'职业道德',q:'认为管理层一向诚信没有问题，就不再对该客户保持职业怀疑。是否恰当？',a:'不恰当。不应依赖以往对管理层诚信形成的判断，即使认为其正直诚实也不能降低职业怀疑要求。'},
+{id:'f-13',chapter:'独立性',q:'项目组成员的主要近亲属在审计客户的关联实体中拥有直接经济利益（金额不重大）。是否违反独立性？',a:'违反。主要近亲属不得在审计客户（含其关联实体）中拥有直接经济利益，无论金额是否重大，将因自身利益产生非常严重的不利影响。'},
+{id:'f-14',chapter:'独立性',q:'关键审计合伙人在冷却期内为该客户实施项目质量控制复核。是否违反独立性？',a:'违反。关键审计合伙人冷却期内不得参与该客户审计业务的项目质量复核，将因密切关系和自身利益产生不利影响。'},
+{id:'f-15',chapter:'独立性',q:'项目组成员的主要近亲属在审计客户的关联实体中拥有重大间接经济利益。是否违反独立性？',a:'违反。主要近亲属不得在审计客户关联实体中拥有重大间接经济利益，将因自身利益产生非常严重的不利影响。'},
+{id:'f-16',chapter:'独立性',q:'网络所为审计客户的关联实体提供构成财务报告内部控制重大组成部分的信息技术系统服务。是否违反独立性？',a:'违反。将因自我评价产生不利影响，且没有防范措施能够将其降至可接受水平。'},
+{id:'f-17',chapter:'独立性',q:'网络所合伙人应邀在客户经销商举办的研讨会上介绍监管要求并介绍本所服务。是否违反独立性？',a:'违反。通过广告或其他营销方式招揽业务，可能对独立性产生不利影响。'},
+{id:'f-18',chapter:'独立性',q:'审计项目组成员接受审计客户提供的、超出正常业务往来的款待。是否违反独立性？',a:'违反。超出正常往来的款待应当拒绝接受，将因自身利益、密切关系或外在压力产生不利影响。'},
+{id:'f-19',chapter:'独立性',q:'对审计客户提供审计服务的同时收取或有收费。是否违反独立性？',a:'违反。审计服务不得采用或有收费，将因自身利益产生非常严重的不利影响，没有防范措施可降至可接受水平。'},
+{id:'f-20',chapter:'函证',q:'由于某几个银行账户余额小、合计低于实际执行的重要性，决定不实施函证。是否恰当？',a:'不恰当。应当对银行存款（包括零余额账户和本期内注销的账户）、借款及与金融机构往来的其他重要信息实施函证，除非有充分证据表明其不重要且相关重大错报风险很低。'},
+{id:'f-21',chapter:'函证',q:'询证函由被审计单位财务人员核对信息、打印、盖章，注册会计师只负责装函寄发。是否恰当？',a:'不恰当。注册会计师应当对函证的全过程保持控制，包括填写、核对、寄发和收回，不得由被审计单位经手。'},
+{id:'f-22',chapter:'函证',q:'被询证者回函未加盖印章，注册会计师电话核实后即认可回函结果。是否恰当？',a:'不恰当。应当要求被询证者重新回函，电话核实不能替代书面回函。'},
+{id:'f-23',chapter:'函证',q:'函证过程中，注册会计师离开现场去访谈其他人员，由被审计单位销售人员陪同对账并办理回函手续。是否恰当？',a:'不恰当。应当对函证全过程保持控制，应在现场监督对账和回函的全过程。'},
+{id:'f-24',chapter:'函证',q:'应收账款未回函项目中，余额低于明显微小错报临界值的，不再实施替代程序。是否恰当？',a:'不恰当。对所有未回函的应收账款都应当实施替代审计程序，金额低于临界值不能作为免除替代程序的理由。'},
+{id:'f-25',chapter:'函证',q:'客户未对货到票未到的原材料暂估入账，注册会计师仍从应付账款明细账中选取供应商实施函证。是否恰当？',a:'不恰当。应付账款存在低估风险，从账面明细账选样无法应对，应当从供应商清单、采购订单或入库单方向选取项目函证。'},
+{id:'f-26',chapter:'函证',q:'积极式函证未收到回函时，直接认定该笔款项不存在问题。是否恰当？',a:'不恰当。应当考虑再次寄发询证函；仍无回应的，应当实施替代审计程序。'},
+{id:'f-27',chapter:'函证',q:'被询证者将回函寄至被审计单位，由被审计单位转交注册会计师，视为可靠证据。是否恰当？',a:'不恰当。该回函不能视为可靠的审计证据，应当要求被询证者直接书面回复。'},
+{id:'f-28',chapter:'函证',q:'回函中存在「仅出于礼貌提供、不承担任何责任」等免责条款，直接认为回函不可靠。是否恰当？',a:'不恰当。该免责条款不涉及回函内容，不影响回函可靠性；只有涉及内容的限制条款才影响可靠性。'},
+{id:'f-29',chapter:'前任后任',q:'只将出具上期审计报告的事务所认定为前任，未将承接后被更换但未完成审计的事务所包括在内。是否恰当？',a:'不恰当。应当将两者均确定为前任注册会计师，并分别进行沟通。'},
+{id:'f-30',chapter:'前任后任',q:'签署业务约定书并征得管理层同意后，才与前任注册会计师沟通。是否恰当？',a:'不恰当。应当在接受委托前与前任注册会计师沟通，签约后才沟通不符合要求。'},
+{id:'f-31',chapter:'前任后任',q:'注册会计师本人原为前任事务所合伙人并审计了上期报表，认为前后任为同一人，无需沟通。是否恰当？',a:'不恰当。前任与后任是就会计师事务所发生变更而言的，更换事务所就需要在接受委托前沟通，与人员是否相同无关。'},
+{id:'f-32',chapter:'期初余额',q:'对期初存货，仅监盘期末存货并调节至期初、抽样检查本期变动，即认可期初余额。是否恰当？',a:'不恰当。还应当对期初存货项目的计价实施审计程序，仅确认数量不足以保证期初余额。'},
+{id:'f-33',chapter:'前任后任',q:'在审计报告的其他事项段中说明部分依赖了前任注册会计师的工作。是否恰当？',a:'不恰当。后任注册会计师不应在审计报告中表明其审计意见全部或部分依赖前任注册会计师的报告或工作。'},
+{id:'f-34',chapter:'期初余额',q:'上期财务报表未经审计，因此无需对本期期初余额实施审计程序。是否恰当？',a:'不恰当。上期未经审计时，仍应当对本期期初余额实施恰当的审计程序，确定其不存在重大错报。'},
+{id:'f-35',chapter:'期初余额',q:'期初余额存在重大分类错报，管理层更正并检查更正后报表后即认可。是否恰当？',a:'不恰当。还应当对期初余额实施恰当的审计程序，确认更正后的余额不存在重大错报。'},
+{id:'f-36',chapter:'期初余额',q:'对期初余额单独发表审计意见。是否恰当？',a:'不恰当。不对期初余额单独发表审计意见，但应当实施审计程序获取充分、适当的审计证据。'},
+{id:'f-37',chapter:'审计报告',q:'发表保留意见时，认为除形成保留意见的事项外无其他关键审计事项，因此未包含关键审计事项部分。是否恰当？',a:'不恰当。应当在关键审计事项部分提及形成保留意见的基础部分，说明两者关系。'},
+{id:'f-38',chapter:'审计报告',q:'子公司停业清算、债权人申报金额超过净资产 15%、管理层未予确认，注册会计师在无保留意见中增加强调事项段。是否恰当？',a:'不恰当。该事项属于应调整而未调整的重大错报，应当发表非无保留意见，不能以强调事项段代替。'},
+{id:'f-39',chapter:'审计报告',q:'持续经营假设适当但存在重大不确定性，注册会计师在无保留意见中增加强调事项段。是否恰当？',a:'不恰当。应当增加「与持续经营相关的重大不确定性」单独部分，不能使用强调事项段。'},
+{id:'f-40',chapter:'审计报告',q:'存在不具商业实质的重大交易（如控股股东债务豁免使公司扭亏），仍发表保留意见。是否恰当？',a:'不恰当。该错报重大且具有广泛性，应当发表否定意见。'},
+{id:'f-41',chapter:'审计报告',q:'无法获取充分、适当的审计证据，影响重大但不广泛，发表无法表示意见。是否恰当？',a:'不恰当。范围受限且影响重大但不广泛的，应当发表保留意见；影响重大且广泛才发表无法表示意见。'},
+{id:'f-42',chapter:'审计报告',q:'发表无法表示意见的同时，在报告中包含关键审计事项部分。是否恰当？',a:'不恰当。发表无法表示意见时不得包含关键审计事项部分，除非法律法规另有规定。'},
+{id:'f-43',chapter:'审计报告',q:'将已在财务报表中恰当列报的事项，用「其他事项段」提醒使用者关注。是否恰当？',a:'不恰当。对使用者理解报表至关重要且已恰当列报披露的事项，应当使用强调事项段。'},
+{id:'f-44',chapter:'审计报告',q:'在无保留意见审计报告中提及专家的工作。是否恰当？',a:'不恰当。不应在无保留意见审计报告中提及专家的工作，除非法律法规另有规定。'}
+];
+const BANK = [{"chapter":"第1章 审计概述","type":"single","q":"以下针对财务报表审计与审阅业务的说法中，不恰当的是","options":["审计属于合理保证，即高水平保证","审阅属于有限保证，其低于审计业务的保证水平","审阅提供的是低水平的保证，因此无需将审阅业务风险降至审阅业务环境下可接受的水平","审阅业务以消极方式提出结论"],"answer":[2],"explain":"审阅属于有限保证(低于审计业务的保证水平)的鉴证业务，注册会计师需将审阅业务风险降至审阅业务环境下可接受的水平，以此作为以消极方式提出审阅结论的基础，所以选项C不恰当。","id":"q001"},{"chapter":"第1章 审计概述","type":"single","q":"下列各项关于注册会计师审计和政府审计的说法中，不正确的是","options":["审计目标和对象不同","审计的标准不同","经费和收入来源不同","对发现问题的处理方式相同"],"answer":[3],"explain":"注册会计师审计和政府审计对发现问题的处理方式是不同的，审计机关可以提出处理、处罚意见，而注册会计师只能提请企业调整，没有行政强制力。","id":"q002"},{"chapter":"第1章 审计概述","type":"single","q":"下列各项有关职业责任和期望差距的说法，正确的是","options":["注册会计师的职业责任在很大程度上反映财务报表使用人的期望","财务报表使用人期望注册会计师判断财务报表是否存在错报","注册会计师职业届普遍接受的责任是，通过审计以评价被审计单位管理层的会计确认、计量和披露，判断财务报表是否不存在重大错报","注册会计师通过审计发现财务报表中存在的重大错报是整个注册会计师行业不断走向成熟的标志"],"answer":[0],"explain":"通常而言，财务报表使用人期望注册会计师评价被审计单位管理层的会计确认、计量与披露，判断财务报表是否不存在重大错报(而无论这种错报是否出于故意)，选项B错误。长期以来，注册会计师职业界普遍接受的责任是，通过审计以发现财务报表中存在的重大非故意错报，选项C错误。了解期望差距并尽可能缩小期望差距差是注册会计师职业界继续生存并更好地服务于社会公众的前提和努力方向，也是整个行业积极发展和不断走向成熟的重要标志，选项D错误。","id":"q003"},{"chapter":"第1章 审计概述","type":"single","q":"下列有关财务报表审计业务三方关系人的说法中，错误的是","options":["审计报告的收件人应当尽可能地明确为所有的预期使用者","审计业务的三方关系人分别是注册会计师、被审计单位管理层和财务报表预期使用者","如果某项业务不存在除责任方之外的其他预期使用者，那么该业务不构成审计业务或其他鉴证业务","财务报表审计可以减轻管理层或治理层的责任"],"answer":[3],"explain":"财务报表审计并不减轻管理层或治理层的责任，选项D错误。","id":"q004"},{"chapter":"第1章 审计概述","type":"single","q":"在确定审计业务的三方关系人时，下列有关责任方的说法中，注册会计师认为错误的是","options":["责任方可能是预期使用者，但不是唯一的预期使用者","责任方可能是审计业务的委托人，也可能不是委托人","责任方是指被审计单位的管理层，但在某些被审计单位，可能包括部分或全部的治理层","责任方应对编制财务报表承担绝大多数责任"],"answer":[3],"explain":"被审计单位的管理层和治理层应对编制财务报表承担完全责任，而不是绝大多数责任，选项D错误。","id":"q005"},{"chapter":"第1章 审计概述","type":"single","q":"下列各项关于审计报告的说法中，不正确的是","options":["审计报告是注册会计师与财务报表使用者沟通审计事项的主要手段","审计报告是财务信息生成链条上关键的一环","标准化的审计报告模式存在着信息量低、相关性差等缺陷","财务报表使用者作出明智投资和信托决策需要的信息，与他们从审计报告和已审计财务报表中得到的信息之间存在的较大的差距不影响资本市场的效率和资本的成本"],"answer":[3],"explain":"标准化审计报告产生的缺陷导致公众产生“信息差距”，也就是说，财务报表预期使用者作出的明智投资和信托决策需要的信息，与他们从审计报告和已审计财务报表中得到的信息之间存在着较大的差距。这种“信息差距”会影响资本市场的效率和资本的成本，故选项D不正确。","id":"q006"},{"chapter":"第1章 审计概述","type":"single","q":"下列有关财务报表审计的相关说法中，不恰当的是","options":["审计对象是历史的财务状况、经营业绩和现金流量","审计对象的载体是财务报表","在财务报表审计中，财务报告编制基础即是标准","注册会计师对审计对象作出合理一致的评价或计量时，需要有适当的标准，因此不需要运用职业判断"],"answer":[3],"explain":"注册会计师在运用职业判断对审计对象作出合理一致的评价或计量时，需要有适当的标准。选项D提法不正确。无论是财务报表的编制，还是注册会计师审计，都是由一系列判断行为构成的。职业判断对于适当地执行审计工作是必不可少的，如果没有运用职业判断将相关知识和经验灵活运用于具体事实和情况，仅靠机械地执行审计程序，注册会计师无法理解审计准则、财务报告表编制基础和相关职业道德要求，难以在整个审计过程中作出有依据的决策。","id":"q007"},{"chapter":"第1章 审计概述","type":"single","q":"以下关于审计证据的说法中，错误的是","options":["被审计单位雇佣的专家编制的信息不可以作为审计证据","审计证据包括会计师事务所接受与保持客户或业务时实施质量控制程序获取的信息","审计证据在性质上具有累积性","审计证据的可靠性受其来源和性质的影响，并取决于获取审计证据的具体环境"],"answer":[0],"explain":"被审计单位雇佣或聘请的专家编制的信息可以作为审计证据。","id":"q008"},{"chapter":"第1章 审计概述","type":"single","q":"下列各项中，有关审计准则的说法正确的是","options":["在执行审计工作时，注册会计师仅遵守审计准则即可","每项审计准则通常包括总则、细则、目标和要求","审计准则为注册会计师执行审计工作以实现总体目标提供了标准","应用指南可能会对注册会计师提出额外要求"],"answer":[2],"explain":"在执行审计工作时，除遵守审计准则外，注册会计师可能还需要遵守法律法规的规定，选项A错误;每项审计准则通常包括总则、定义、目标、要求和附则，选项B错误;应用指南本身并不对注册会计师提出额外要求，但与恰当执行审计准则对注册会计师提出的要求是相关的，选项D错误。","id":"q009"},{"chapter":"第1章 审计概述","type":"single","q":"每项审计准则均包含一个或多个目标，关于审计准则中“目标”的理解，下列说法中不正确的是","options":["有助于使注册会计师关注每项审计准则预期实现的结果","可以帮助注册会计师理解所需完成的工作，以及在必要时为完成工作使用的恰当手段","可以帮助注册会计师确定在审计业务的具体情况下是否需要完成更多的工作以实现目标","无需与总体目标相联系"],"answer":[3],"explain":"注册会计师需要将每项审计准则规定的目标与总体目标相联系进行理解。","id":"q010"},{"chapter":"第1章 审计概述","type":"single","q":"被审计单位甲公司于2017年8月31日委托某商场销售自产的电子书阅读器，按照销售额的一定比例支付手续费，在发出商品时账上记录了该笔销售，确认收入结转成本，甲公司的营业收入违反了( )认定。","options":["准确性","发生","完整性","分类"],"answer":[1],"explain":"以支付手续费方式委托代销商品，应该在收到委托代销清单时确认收入结转成本，所以被审计单位不应该在发出商品时就确认收入结转成本，营业收入违反了“发生”认定。","id":"q011"},{"chapter":"第1章 审计概述","type":"single","q":"针对被审计单位将对现销客户的销售折扣比例由原先的5%提高到10%这一情况，注册会计师最应关注由此导致营业收入项目( )认定的重大错报风险。","options":["截止","发生","完整性","准确性"],"answer":[3],"explain":"折扣直接影响营业收入的确认与计量，从而直接影响营业收入的准确性认定。","id":"q012"},{"chapter":"第1章 审计概述","type":"single","q":"为了适应产品的更新换代需要，X公司已支付大额资金引进全新的生产线代替原有设备，对新老设备进行实物检查后，注册会计师可能最需要关注( )的重大错报风险。","options":["应付账款的完整性","固定资产的计价和分摊","营业成本的准确性","固定资产的存在"],"answer":[1],"explain":"选项A设备款项已经支付，A中的风险大为降低;选项B新设备的入账价值、预计使用年限、折旧的计提、老设备的减值准备等都影响固定资产的计价和分摊;选项C对营业成本的影响是间接的;选项D实施了实物检查，“存在”认定的风险大大降低。","id":"q013"},{"chapter":"第1章 审计概述","type":"single","q":"甲公司由于市场竞争对手推出新产品，现有产品因滞销而导致大量积压，据此，注册会计师应当关注甲公司( )的重大错报风险。","options":["存货项目的计价和分摊认定","营业成本项目的准确性认定","营业收入项目的发生认定","应收账款的完整性认定"],"answer":[0],"explain":"由于产品积压，销售不畅，导致甲公司需要计提大额的存货跌价准备。所以与存货项目的计价和分摊认定有关。","id":"q014"},{"chapter":"第1章 审计概述","type":"single","q":"下列各事项中，不属于违反完整性认定的是","options":["甲公司12月5日采购原材料时，已收到材料，但发票账单一直未收到，甲公司至12月31日尚未进行账务处理","乙公司赊销一批产品给A公司，但由于财务人员请假，至12月31日尚未登记收入明细账","丙公司2017年12月29日从银行提取现金1万元，但截止12月31日尚未登记银行存款明细账(已登记现金日记账)","丁公司2017年12月份发生销售商品退回，12月15日收到退回商品，由于盘点入库人员离职，截止12月31日尚未入账"],"answer":[2],"explain":"丙公司从银行提取现金，会减少银行存款。由于未登记银行存款日记账，导致本应减少的银行存款尚未减少，违反货币资金的存在认定。","id":"q015"},{"chapter":"第1章 审计概述","type":"single","q":"下列各项中，为获取适当审计证据所实施的审计程序与审计目标最相关的是","options":["从甲公司销售发票中选取样本，追查至对应的发货单，以确定销售的完整性","实地观察甲公司固定资产，以确定固定资产的所有权","对已盘点的甲公司存货进行检查，将检查结果与盘点记录相核对，以确定存货的计价正确性","复核甲公司编制的银行存款余额调节表，以确定银行存款余额的正确性"],"answer":[3],"explain":"选项A与销售的发生、完整性均无关;选项B实地观察主要是与固定资产的存在相关;选项C主要是与存货的存在和完整性相关;选项D与银行存款的计价和分摊认定相关。","id":"q016"},{"chapter":"第1章 审计概述","type":"single","q":"职业怀疑，是指注册会计师执行审计业务的一种态度。下列关于职业怀疑的相关理解，不恰当的是","options":["职业怀疑在本质上要求秉持一种质疑的理念","如果存在相互矛盾的审计证据，就应该保持警觉","在怀疑信息的可靠性时，需要在审计成本与信息的可靠性之间进行权衡，但审计中的困难等不能作为省略不可替代的审计程序的理由","如果注册会计师认为管理层和治理层是正直、诚实的，可以适当降低保持职业怀疑的要求"],"answer":[3],"explain":"即使注册会计师认为管理层和治理层是正直、诚实的，也不能降低保持职业怀疑的要求，不允许在获取合理保证的过程中满足于说服力不足的审计证据，选项D不恰当。","id":"q017"},{"chapter":"第1章 审计概述","type":"single","q":"下列各项关于职业判断的说法中，错误的是","options":["注册会计师是职业判断的主体，职业判断能力是注册会计师胜任能力的核心","职业判断对于适当地执行审计工作是必不可少的","如果有关决策缺乏充分、适当的审计证据，职业判断可以作为不恰当决策的理由","注册会计师需要对职业判断作出适当的书面记录"],"answer":[2],"explain":"注册会计师职业判断需要在相关法律法规、职业标准的框架下作出，并以具体事实和情况为依据。如果有关决策不被该业务的具体事实和情况所支持或者缺乏充分、适当的审计证据，职业判断并不能作为不恰当决策的理由，选项C错误。","id":"q018"},{"chapter":"第1章 审计概述","type":"single","q":"在审计风险模型中，“重大错报风险”是指","options":["评估的财务报表层次的重大错报风险","评估的认定层次的重大错报风险","评估的与控制环境相关的重大错报风险","评估的与财务报表存在广泛联系的重大错报风险"],"answer":[1],"explain":"根据审计风险模型，审计风险=重大错报风险×检查风险，在既定的审计风险水平下，注册会计师评估的重大错报风险是认定层次的重大错报风险。","id":"q019"},{"chapter":"第1章 审计概述","type":"single","q":"在实施进一步审计程序后，如果注册会计师认为某项交易不存在重大错报，而实际上该项交易存在重大错报，这种风险是","options":["抽样风险","非抽样风险","检查风险","重大错报风险"],"answer":[2],"explain":"本题题干部分问的是进一步审计程序，没有谈到审计抽样，因此选项A和B不恰当;重大错报风险是注册会计师审计前被审计单位财务报表已存在的风险，注册会计师必须通过实施风险评估程序才能评估其水平，不是注册会计师实施进一步审计程序后判断的问题，选项D不正确。","id":"q020"},{"chapter":"第1章 审计概述","type":"single","q":"在控制检查风险时，注册会计师应当采取的有效措施是","options":["调高重要性水平","测试内部控制的有效性，以降低控制风险","进行穿行测试，以降低固有风险","合理设计和有效实施进一步审计程序"],"answer":[3],"explain":"根据审计风险模型，审计风险=重大错报风险×检查风险，注册会计师通过风险评估程序了解被审计单位及其环境后来评估重大错报风险，根据评估的重大错报风险确定检查风险，根据确定的检查风险来设计和实施进一步审计程序，通过实施进一步审计程序来降低检查风险，故选项D正确;注册会计师无法降低控制风险和固有风险，故选项B、C都不正确;重要性水平是注册会计师站在财务报表使用者的角度对财务报表错报的严重程度的判断，不能为了降低审计风险而人为调高重要性水平，选项A不正确。","id":"q021"},{"chapter":"第1章 审计概述","type":"single","q":"审计风险取决于重大错报风险和检查风险，下列表述正确的是","options":["在既定的审计风险水平下，注册会计师应当实施审计程序，将重大错报风险降至可接受的低水平","注册会计师应当合理设计审计程序的性质、时间安排和范围，并有效执行审计程序，以控制重大错报风险","注册会计师应当合理设计审计程序的性质、时间安排和范围，并有效执行审计程序，以消除检查风险","注册会计师应当获得认定层次充分、适当的审计证据，以便在完成审计工作时，能够以可接受的低审计风险对财务报表整体发表意见"],"answer":[3],"explain":"选项A，重大错报风险是客观存在的，注册会计师无法将其降低;选项B，注册会计师应当合理设计审计程序的性质、时间安排和范围，并有效执行审计程序，以控制检查风险;选项C，检查风险只能控制、不能消除;选项D，通过实施更多的审计程序，获得更充分的审计证据，是可以将检查风险降低到可接受的水平，这样审计风险也就能够降低到可接受的水平。","id":"q022"},{"chapter":"第1章 审计概述","type":"single","q":"关于审计程序的性质导致的审计固有限制，以下理解不恰当的是","options":["管理层编制财务报表需要根据被审计单位的事实和情况，运用适用的财务报告编制基础的规定，在这一过程中需要作出判断","管理层或其他人员可能有意或无意地不提供与财务报表编制相关的或注册会计师要求的全部信息","舞弊可能涉及精心策划和蓄意实施以进行隐瞒","审计不是对涉嫌违法行为的官方调查"],"answer":[0],"explain":"选项A属于财务报告的性质导致的审计的固有限制，这种限制并不是由审计程序的性质导致的，所以不恰当。","id":"q023"},{"chapter":"第1章 审计概述","type":"single","q":"下列各项中，有关注册会计师接受业务委托的说法错误的是","options":["如果注册会计师发现潜在客户正面临财务困难，则可以认为接受或保持客户的风险非常高，甚至不可接受业务委托","一旦接受业务委托，注册会计师就应当与客户就审计约定条款达成一致意见","对于连续审计业务，注册会计师应当继续利用以前年度审计业务约定条款","会计师事务所执行客户接受与保持的程序的目的，旨在识别和评估会计师事务所面临的风险"],"answer":[2],"explain":"对于连续审计，注册会计师应当根据具体情况确定是否需要修改业务约定条款，以及是否需要提醒客户注意现有的业务约定书，选项C错误。","id":"q024"},{"chapter":"第1章 审计概述","type":"single","q":"一般来说，实施风险评估程序不包括","options":["确定需要特别考虑的特别风险","了解被审计单位及其环境","仅识别和评估认定层次的重大错报风险","仅通过实施实质性程序无法应对的重大错报风险"],"answer":[2],"explain":"实施风险评估程序识别的风险既包括认定层次的重大错报风险，也包括财务报表层次的重大错报风险，选项C不正确。","id":"q025"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，属于注册会计师发挥的作用的有","options":["促进了上市公司会计信息质量的提高","维护了市场经济秩序","在很大程度上防止了市场交易的欺诈行为","推动了国有企业的改革"],"answer":[0,1,2,3],"explain":"四个选项均正确。","id":"q026"},{"chapter":"第1章 审计概述","type":"multi","q":"以下关于审计含义的理解，正确的有","options":["审计可以用来有效满足财务报表预期使用者的需求","审计的目的是为如何利用信息提供建议","审计的基础是独立性和客观性","审计的最终产品是审计报告"],"answer":[0,3],"explain":"审计的目的是改善财务报表的质量或内涵，增强除管理层以外的预期使用者对财务报表的信赖程度，即以合理保证的方式提高财务报表的可信度，而不涉及为如何利用信息提供建议，选项B不正确;审计的基础是独立性和专业性，选项C不正确。","id":"q027"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，属于政府审计的依据的有","options":["《中华人民共和国审计法》","《中华人民共和国注册会计师法》","《国家审计准则》","注册会计师审计准则"],"answer":[0,2],"explain":"政府审计的依据是《中华人民共和国审计法》和审计署制定的《国家审计准则》，注册会计师审计的依据是《中华人民共和国注册会计师法》和财政部批准发布的注册会计师审计准则。","id":"q028"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，属于审计方法的有","options":["账项基础审计","政府审计","制度基础审计","风险导向审计"],"answer":[0,2,3],"explain":"政府审计不属于审计方法，选项B不正确。","id":"q029"},{"chapter":"第1章 审计概述","type":"multi","q":"关键审计事项的引进，使得财务报表使用者可以了解与被审计单位和财务报表审计更为相关、决策有用的信息，这些信息可能包括","options":["注册会计师评估的重大错报风险较高的领域","识别出的特别风险","涉及管理层判断的重大不确定性事项和重大审计判断","当期重大交易或事项"],"answer":[0,1,2,3],"explain":"选项ABCD均正确。","id":"q030"},{"chapter":"第1章 审计概述","type":"multi","q":"下列有关审计固有限制的说法中，注册会计师认为正确的有","options":["审计工作可能因高级管理人员的舞弊行为而受到限制","审计工作可能因审计收费过低而受到限制","审计工作可能因项目组成员素质和能力的不足而受到限制","审计工作可能因财务报表项目涉及主观决策而受到限制"],"answer":[0,3],"explain":"审计的固有限制源于：(1)财务报告的性质;(2)审计程序的性质;(3)在合理的时间内以合理的成本完成审计的需要。选项A属于第二种情况，选项D属于第一种情况。","id":"q031"},{"chapter":"第1章 审计概述","type":"multi","q":"为了在合理时间内以合理成本形成审计意见，注册会计师的下列做法中，正确的有","options":["将审计资源投向最可能存在重大错报风险的领域，并相应地在其他领域减少审计资源","计划审计工作，以使审计工作以有效的方式得到执行","针对所有审计领域，减少审计程序的范围","运用测试和其他方法检查总体中存在的错报"],"answer":[0,1,3],"explain":"为了在合理的时间内以合理的成本对财务报表形成审计意见，注册会计师有必要：(1)计划审计工作，以使审计工作以有效的方式得到执行;(2)将审计资源投向最可能存在重大错报风险的领域，并相应地在其他领域减少审计资源;(3)运用测试和其他方法检查总体中存在的错报，选项A、B、D正确;为了在合理的时间以内以合理成本形成审计意见在重点审计领域是不可以减少审计程序的，选项C针对所有审计领域，减少审计程序的范围不正确。","id":"q032"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，属于风险导向审计模式的审计过程的有","options":["制定总体审计策略","实施风险评估程序","实施进一步审计程序","编制审计报告"],"answer":[0,1,2,3],"explain":"风险导向审计模式的审计过程大致可分为以下几个阶段：接受业务委托;计划审计工作;识别和评估重大错报风险;应对重大错报风险;编制审计报告。其中计划审计工作包括开展初步业务活动、制定总体审计策略、制定具体审计计划等;实施风险评估程序属于识别和评估重大错报风险;实施进一步审计程序属于应对重大错报风险。","id":"q033"},{"chapter":"第1章 审计概述","type":"multi","q":"下列关于审计证据的说法，正确的有","options":["会计记录属于重要的审计证据来源","被审计单位聘请的专家编制的信息不能作为审计证据","某些时候信息的缺乏本身也构成审计证据","不同来源或不同性质的证据可以证明同一项认定"],"answer":[0,2,3],"explain":"除从被审计单位内部其他来源和外部来源获取的信息外，会计记录也是重要的审计证据来源(A对)。同样，被审计单位雇用或聘请的专家编制的信息也可以作为审计证据(B错)。在某些情况下，信息的缺乏(如管理层拒绝提供注册会计师要求的声明)本身也构成审计证据，可以被注册会计师利用(C对)。不同来源或不同性质的证据可以证明同一项认定(D对)，注册会计师可以考虑获取证据的成本与所获取信息有用性之间的关系。","id":"q034"},{"chapter":"第1章 审计概述","type":"multi","q":"关于注册会计师执行财务报表审计工作的目标，下列说法中，正确的有","options":["总体目标包括对财务报表整体是否不存在重大错报获取合理保证，使得注册会计师能够对财务报表是否在所有重大方面按照适用的财务报告编制基础编制发表审计意见","审计的总体目标是指注册会计师为完成整体审计工作而达到的预期目的","具体审计目标是指注册会计师通过实施审计程序以确定管理层在财务报表中确认的各类交易、账户余额、披露层次认定是否恰当","总体目标包括按照审计准则的规定，根据审计结果对财务报表出具审计报告，并与管理层和治理层沟通"],"answer":[0,1,2,3],"explain":"选项ABCD均正确。","id":"q035"},{"chapter":"第1章 审计概述","type":"multi","q":"注册会计师运用审计准则规定的目标评价是否获取充分适当的审计证据，如果评价结果认为没有获取充分适当的审计证据，注册会计师可以采取的措施包括","options":["评价通过遵守其他审计准则是否已经获取进一步的相关审计证据","在执行一项或多项审计准则的要求时，扩大审计工作的范围","评价通过遵守其他审计准则是否将会获取进一步的相关审计证据","实施注册会计师根据具体情况认为必要的其他程序"],"answer":[0,1,2,3],"explain":"四个选项均正确。","id":"q036"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，不属于与审计期间各类交易和事项相关的认定的有","options":["发生","准确性和计价","权利和义务","截止"],"answer":[1,2],"explain":"选项B属于与列报和披露相关的认定，选项C属于与期末账户余额相关的认定。","id":"q037"},{"chapter":"第1章 审计概述","type":"multi","q":"A注册会计师负责审计甲公司2017年度的财务报表，在审计中，发现本年销售商品时产生的运费与营业收入的比值，比2016年下降很多，而本年与去年的经营环境大致相同，由此，注册会计师可能会怀疑被审计单位的( )认定存在重大错报风险。","options":["营业收入的发生","销售费用的完整性","管理费用的完整性","营业收入的完整性"],"answer":[0,1],"explain":"两年的经营环境大致相同，所以运费产生的销售费用和营业收入都应该与上年相差不大。如果销售费用与营业收入的比值下降很多，可能表明销售费用少计，或者营业收入多计，所以注册会计师可能会怀疑被审计单位的营业收入的发生认定和销售费用的完整性认定存在重大错报风险。","id":"q038"},{"chapter":"第1章 审计概述","type":"multi","q":"A注册会计师在审计中发现甲公司2017年3月的某项生产用设备少计提了折旧，由此应将( )认定的重大错报风险评估为高水平。","options":["营业收入的准确性","营业成本的准确性","固定资产的计价和分摊","存货的计价和分摊"],"answer":[1,2,3],"explain":"甲公司少提了3月份的折旧，会造成设备的账面价值不准确，同时该设备用来生产产品，所以会造成设备的折旧计入存货成本的金额不准确，如果生产的产品售出，还会造成营业成本记录的不准确，所以正确的答案是BCD。","id":"q039"},{"chapter":"第1章 审计概述","type":"multi","q":"如果发现X公司将赊销的一批120万元产品在入账时错记为210万元，A注册会计师应当据此认为X公司违反了下列( )审计目标。","options":["与交易和事项相关的“发生”目标","与交易和事项相关的“准确性”目标","与期末账户余额相关的“存在”目标","与期末账户余额相关的“计价和分摊”目标"],"answer":[1,3],"explain":"X公司没有整体虚构业务，不违反发生及存在目标，但X公司的错误导致营业收入、应收账款(因为是赊销)入账金额不正确，分别违反了“准确性”和“计价和分摊”认定。","id":"q040"},{"chapter":"第1章 审计概述","type":"multi","q":"职业怀疑是保证审计质量的关键要素，注册会计师在审计中保持职业怀疑的作用有","options":["识别和评估重大错报风险时，有助于设计恰当的风险评估程序","设计和实施进一步审计程序时，有助于恰当设计进一步审计程序的性质、时间安排和范围","评价审计证据时，有助于审慎评价审计证据，防止忽视存在相互矛盾的审计证据的偏向","有助于认识到存在由于舞弊导致的重大错报的可能性"],"answer":[0,1,2,3],"explain":"四个选项均正确。","id":"q041"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，属于注册会计师在执业过程中需要作出职业判断的环节有","options":["与具体会计处理相关的决策","与遵守职业道德要求相关的决策","从决定是否接受业务委托，到出具业务报告","与审计程序相关的决策"],"answer":[0,1,2,3],"explain":"四个选项均正确。","id":"q042"},{"chapter":"第1章 审计概述","type":"multi","q":"下列有关具体审计目标的说法中，正确的有","options":["如果没有发生销售交易，但在销售日记账中记录了一笔销售，违反了发生目标","将他人寄售商品列入被审计单位的存货中，违反了存在认定","如果关联方和关联方交易没有在财务报表中得到充分披露，违反了完整性目标","如果在销售交易中，发出商品的价格与账单上的价格不符，违反了完整性或发生目标"],"answer":[0,2],"explain":"将他人寄售商品列入被审计单位的存货中，违反了权利和义务目标，选项B不正确;如果在销售交易中，发出商品的价格与账单上的价格不符，违反了准确性目标。","id":"q043"},{"chapter":"第1章 审计概述","type":"multi","q":"根据职业道德守则，注册会计师应当遵循的基本原则包括","options":["诚信","良好的职业行为","客观和公正","保密"],"answer":[0,1,2,3],"explain":"根据职业道德守则，注册会计师应当遵循的基本原则包括：(1)诚信;(2)独立性;(3)客观和公正;(4)专业胜任能力和应有的关注;(5)保密;(6)良好职业行为。","id":"q044"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，注册会计师可以据以衡量职业判断质量的有","options":["准确性或意见一致性","可辩护性","决策一贯性和稳定性","充分性"],"answer":[0,1,2],"explain":"衡量职业判断质量可以基于下列三个方面：(1)准确性或意见一致性;(2)决策一贯性和稳定性;(3)可辩护性。","id":"q045"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，有利于提高注册会计师职业判断的可辩护性的有","options":["记录就决策结论与被审计单位进行沟通的方式和时间","记录解决职业判断相关问题的思路","记录收集到的相关信息","记录得出的结论以及得出结论的理由"],"answer":[0,1,2,3],"explain":"注册会计师需要对职业判断作出适当的书面记录，对下列事项进行书面记录，有利于提高职业判断的可辩护性：(1)对职业判断问题和目标的描述;(2)解决职业判断相关问题的思路(B);(3)收集到的相关信息(C);(4)得出的结论以及得出结论的理由(D);(5)就决策结论与被审计单位进行沟通的方式和时间(A)。","id":"q046"},{"chapter":"第1章 审计概述","type":"multi","q":"下列关于重大错报风险的说法中，错误的有","options":["重大错报风险是指如果存在某一错报，该错报单独或连同其他错报可能是重大的，注册会计师为将审计风险降至可接受的低水平而实施程序后没有发现这种错报的风险","重大错报风险包括财务报表层次和各类交易、账户余额以及列报和披露认定层次的重大错报风险","注册会计师可以通过实施审计程序，将重大错报风险降低至适当的低水平","固有风险和控制风险不可分割的交织在一起，无法单独进行评估"],"answer":[0,2,3],"explain":"重大错报风险是指财务报表在审计前存在重大错报的可能性，选项A属于检查风险的定义。重大错报风险与被审计单位的风险相关，且独立于财务报表审计而存在，注册会计师不能降低重大错报风险，选项C错误。注册会计师可以对固有风险和控制风险进行单独评估，也可以对两者进行合并评估，选项D错误。","id":"q047"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，属于固有风险的有","options":["高科技含量的存货，由于技术进步，导致存货容易过时","复杂的计算比简单的计算更容易出错","鲜活、易腐商品存货，由于物质特性和保质期短暂，导致存货变质的风险很高","服装产品的消费者对服装风格或颜色的偏好容易发生变化，导致存货可能过时"],"answer":[0,1,2,3],"explain":"四个选项均正确。","id":"q048"},{"chapter":"第1章 审计概述","type":"multi","q":"以下关于审计风险模型“审计风险=重大错报风险×检查风险”的理解合理的有","options":["如果重大错报风险较高，说明审计风险一定高","如果重大错报风险较高，注册会计师就要多做程序","检查风险取决于审计程序设计的合理性和执行的有效性","当可接受的检查风险降低时，注册会计师需要将实施实质性程序的时间从期中移至期末"],"answer":[1,2,3],"explain":"审计风险模型中的审计风险指的是可接受的审计风险，是一个既定的常数，所以如果重大错报风险较高，检查风险就要低，注册会计师就要多做程序，选项A错误，选项B正确;检查风险是指如果存在某一错报，该错报单独或连同其他错报可能是重大的，注册会计师为将审计风险降至可接受的低水平而实施程序后没有发现这种错报的风险。检查风险取决于审计程序设计的合理性和执行的有效性，选项C正确;当可接受的检查风险降低时，说明重大错报风险较高，注册会计师通过修改实质性程序的性质、时间安排和范围降低检查风险，选项D正确。","id":"q049"},{"chapter":"第1章 审计概述","type":"multi","q":"下列各项中，注册会计师不可能将检查风险降低为零的原因有","options":["注册会计师通常不对所有的交易、账户余额和披露进行检查","注册会计师的审计时间受到限制","注册会计师选择了不恰当的审计程序","注册会计师的审计过程执行不当"],"answer":[0,2,3],"explain":"注册会计师不可能将检查风险降低为零的原因包括注册会计师通常不对所有的交易、账户余额和披露进行检查，以及其他原因，其他原因包括注册会计师可能选择了不恰当的审计程序、审计过程执行不当，或者错误解读了审计结论。所以选项A、C、D正确。","id":"q050"},{"chapter":"第2章 审计计划","type":"multi","q":"注册会计师在计划审计工作前开展初步业务活动，是为了实现以下( )主要目的。","options":["具备执行业务所需的独立性和专业胜任能力","不存在因管理层诚信而可能影响保持业务的意愿的事项","与客户之间不存在对业务约定条款的误解","不存在因管理层拒绝调整而可能影响审计意见的重大错报"],"answer":[0,1,2],"explain":"ABC是审计准则的规定;D是实施审计程序之后才可能出现的情况，不是初步业务活动所能涉及到的。","id":"q051"},{"chapter":"第2章 审计计划","type":"multi","q":"审计业务约定书的具体内容可能因被审计单位的不同而不同，但都应当包括以下( )基本内容。","options":["财务报表审计的目标与范围","管理层与注册会计师的责任","用于编制财务报表所适用的财务报告编制基础","收费的计算基础和收费安排"],"answer":[0,1,2],"explain":"除A、B、C外，“基本内容”还包括审计报告的预期形式和内容等。D中内容属于“特定需要”而非“基本内容”。","id":"q052"},{"chapter":"第2章 审计计划","type":"multi","q":"在制订X公司财务报表总体审计策略时，注册会计师应当考虑下列( )因素，以确定审计工作的方向。","options":["X公司及其所属行业发生的重大变化","可能存在较高的重大错报风险的领域","针对内部控制有效性获取审计证据","预期与X公司管理层沟通的关键日期"],"answer":[0,1,2],"explain":"确定审计工作的方向即确定重点审计领域，需要确定重要性、考虑重大错报风险和控制风险，与被审计单位的具体情况密切相关。D属于注册会计师的工作计划内容，但不影响注册会计师确定X公司重要审计领域。","id":"q053"},{"chapter":"第2章 审计计划","type":"single","q":"对于连续审计业务，注册会计师通常不会基于下列( )情况要求修改审计业务约定条款或提醒被审计单位注意现有业务约定条款。","options":["被审计单位高级管理人员近期发生变动","被审计单位供应商发生重大变化","被审计单位业务的性质发生了重大变化","被审计单位所有权发生重大变动"],"answer":[1],"explain":"导致修订审计业务约定条款的情况往往都是对审计业务产生重大影响的内在情况。B中所述供应商发生重大变动属于被审计单位的外在变化，并不直接涉及审计的范围和程序。","id":"q054"},{"chapter":"第2章 审计计划","type":"single","q":"注册会计师确定总体审计策略中的( )时，需要直接考虑重大错报风险的评估结果。","options":["审计范围","报告目标、时间安排及所需沟通的性质","审计方向","审计资源"],"answer":[2],"explain":"审计的方向直接取决于重大错风险的评估结果。在此基础上，注册会计师应当将审计资源分配到重点审计领域上。","id":"q055"},{"chapter":"第2章 审计计划","type":"single","q":"以下有关具体审计计划的说法中，正确的是","options":["制定具体审计计划是为了确定审计范围、时间安排和方向","具体审计计划的核心内容是确定进一步审计程序的性质、时间安排和范围","注册会计师可以根据具体情况决定是否制定具体审计计划","具体审计计划中制定的审计程序包括风险评估程序、进一步审计程序两类"],"answer":[1],"explain":"A中具体审计计划应改为总体审计策略;C：注册会计师必须制定具体审计计划;D：具体审计计划中的审计程序还包括“其他审计程序”。","id":"q056"},{"chapter":"第2章 审计计划","type":"multi","q":"在制定具体审计计划时，可供注册会计师选择的进一步审计程序的总体方案包括( )。","options":["实质性方案","控制性方案","综合性方案","分析性方案"],"answer":[0,2],"explain":"进一步审计程序总体方案的内涵是决定在多大程度上依赖内部控制。如较少依赖内部控制，就属于实质性方案，否则就属于综合性方案。","id":"q057"},{"chapter":"第2章 审计计划","type":"single","q":"注册会计师在具体审计计划中拟实施的“其他审计程序”，不包括( )。","options":["针对舞弊的考虑而实施的审计程序","为证实持续经营假设合理性实施的审计程序","为证实财务报表列报而实施的实质性程序","针对关联方及其交易实施的审计程序"],"answer":[2],"explain":"其他审计程序是指控制测试和实质性程序以外的审计程序。","id":"q058"},{"chapter":"第2章 审计计划","type":"single","q":"在确定对项目组成员指导、监督与复核的性质、时间和范围时，A注册会计师应当考虑的主要因素是( )。","options":["针对客户关系和具体审计业务实施的相应质量控制程序","重大错报风险","独立性要求","审计时间预算"],"answer":[1],"explain":"按规定，项目组成员的指导、监督以及对其工作进行复核的性质、时间安排和范围主要取决于：被审计单位的规模和复杂程度;审计领域;评估的重大错报风险(B);执行审计工作的项目组成员的专业素质和胜任能力。","id":"q059"},{"chapter":"第2章 审计计划","type":"single","q":"以下与重要性相关的说法中，不正确的是( )。","options":["重要性所涉及的财务报表错报包括金额的错报和披露的错报","注册会计师不宜与被审计单位治理层和管理层沟通重要性的界限","确定重要性离不开被审计单位的具体环境和注册会计师的职业判断","如果错报足以影响被审计单位的决策，则该项错报是重大的"],"answer":[3],"explain":"D中的“被审计单位”应为“财务报表使用者”。","id":"q060"},{"chapter":"第2章 审计计划","type":"single","q":"在确定财务报表整体的重要性水平时，注册会计师采用的( )方法是不适当的。","options":["根据对重要股东的函证或询问结果调整重要性水平","根据会计师事务所的惯例确定重要性水平","选择恰当的基准，乘以适当的百分比，作为重要性水平","根据注册会计师的执业经验确定重要性水平"],"answer":[0],"explain":"确定重要性水平时，无需考虑特定财务报表使用者对财务信息的需求。","id":"q061"},{"chapter":"第2章 审计计划","type":"single","q":"注册会计师确定制造业企业的重要性水平时，需要选择恰当的基准。以下与选择基准相关的说法中，不正确的是( )。","options":["对于新设立的被审计单位，选择资产总额作为基准","如果被审计单位处于成长期，选择营业收入作为基准","如果被审计单位处于成熟期，选择利润作为基准","如果被审计单位处于扩张期，选择费用作为基准"],"answer":[3],"explain":"正常情况下，费用不能代表制造业企业的规模或盈利能力，不宜选择费用作为基准。费用更可能是非盈利企业的适当基准。","id":"q062"},{"chapter":"第2章 审计计划","type":"single","q":"在确定重要性水平时，下列各项中通常不宜作为计算重要性水平基准的是( )。","options":["持续经营产生的利润","非经常性收益","资产总额","营业收入"],"answer":[1],"explain":"在选择基准时，需要考虑基准的相对波动性。非经常性收益波动程度高，通常不宜作为确定重要性的基准。","id":"q063"},{"chapter":"第2章 审计计划","type":"single","q":"注册会计师在确定财务报表整体的重要性时通常选定一个基准。下列各项因素中，在选择基准时不需要考虑的是( )。","options":["被审计单位所有权结构和融资方式","基准的相对波动性","被审计单位所处的生命周期阶段","基准的重大错报风险"],"answer":[3],"explain":"本题可以靠记忆解答。按规定，在选择基准时，需要考虑的因素包括：(1)财务报表要素;(2)是否存在特定会计主体的财务报表使用者特别关注的项目;(3)被审计单位的性质、所处的生命周期阶段以及所处行业和经济环境[C];(4)被审计单位的所有权结构和融资方式[A];(5)基准的相对波动性[B]。本题也可以靠理解解答：实际上，先有重要性才能评估重大错报风险，D本末倒置，所以错了。","id":"q064"},{"chapter":"第2章 审计计划","type":"single","q":"下列关于实际执行的重要性的说法中，错误的是( )。","options":["实际执行的重要性是指注册会计师确定的低于财务报表整体重要性的一个或多个金额","注册会计师应当确定实际执行的重要性，以评估重大错报风险并确定进一步审计程序的性质、时间安排和范围","确定实际执行的重要性，旨在将未更正和未发现错报的汇总数超过财务报表整体重要性的可能性降至适当的低水平","以前年度审计调整越多，评估的项目总体风险越高，实际执行的重要性越接近财务报表整体的重要性"],"answer":[3],"explain":"以前年度审计调整越多，评估的项目总体风险越高，错报汇总成重大错报的可能性越高，实际执行的重要性通常应当降低为财务报表整体重要性的50%，而不是接近财务报表整体的重要性。","id":"q065"},{"chapter":"第2章 审计计划","type":"single","q":"注册会计师确定的X公司财务报表整体的重要性水平为100万元，则以( )作为实际执行的重要性水平最为适当。","options":["90万元","70万元","15万元","10万元"],"answer":[1],"explain":"一般而言，注册会计师确定的实际执行的重要性水平是财务报表整体重要性水平的50%-75%。","id":"q066"},{"chapter":"第2章 审计计划","type":"multi","q":"通常而言，实际执行的重要性通常为财务报表整体重要性的50%-75%。其中，在( )情况下，实际执行的重要性应当接近财务报表整体重要性50%。","options":["以前年度审计调整较少的经常性审计","被审计单位属于高风险行业","被审计单位经常面临较大的市场压力","事务所首次承接的审计项目"],"answer":[1,2,3],"explain":"调整实际执行重要性的原则是：面临的审计风险越高，实际执行的重要性越接近财务报表整体重要性的50%;反之，面临的审计风险越低，实际执行的重要性越接近财务报表整体重要性的75%。","id":"q067"},{"chapter":"第2章 审计计划","type":"multi","q":"由于下列( )原因，注册会计师可能需要对已确定的重要性水平进行修改。","options":["获取了有关被审计单位及其环境的新的信息","审计过程中，被审计单位董事会突然决定处置一个重要组成部分","把审计风险降低到可接受水平","实施进一步审计程序后，对被审计单位及其经营的了解发生变化"],"answer":[0,1,3],"explain":"A、B、D相似，都意味着获取了有关被审计单位及其环境的新的信息，这些信息是注册会计师当初在计划阶段确定重要性的依据。C：降低风险要靠实施审计程序，而不是削足适履式地调整重要性水平。","id":"q068"},{"chapter":"第2章 审计计划","type":"single","q":"下列关于错报的说法中，错误的是( )。","options":["明显微小的错报不需要累积","错报可能是由于错误或舞弊导致的","错报仅指某一财务报表项目金额与按照企业会计准则应当列示的金额之间的差异","判断错报是指由于管理层对会计估计作出不合理的判断或不恰当地选择和运用会计政策而导致的差异"],"answer":[2],"explain":"错报是指某一财务报表项目的金额、分类、列报或披露，与按照适用的财务报告编制基础应当列示的金额、分类、列报或披露之间存在的差异，不仅仅是指金额上的差异。","id":"q069"},{"chapter":"第2章 审计计划","type":"single","q":"以下对错报的分类中，错误的是( )。","options":["错报可以分为事实错报、判断错报和推断错报","管理层与注册会计师对会计估计值的判断差异属于判断错报","通过样本错报估计出的总体的错报减去样本错报后的差额属于推断错报","通过分析程序推断出的管理层无法解释的差异属于推断错报"],"answer":[3],"explain":"因为对于这类错报，仅是注册会计师的一个初步判断，还需要继续搜集证据加以证实。","id":"q070"},{"chapter":"第2章 审计计划","type":"multi","q":"下列有关错报累积的说法中，正确的是( )。","options":["金额低于明显微小错报临界值的错报不需要累积","金额不低于明显微小错报临界值的错报需要累积","错报金额累积达到实际执行重要性的需要考虑是否重要","错报金额累积达到财务报表整体重要性水平的应当直接发表非无保留意见"],"answer":[0,1,2],"explain":"D：确定审计意见时，不仅要考虑错报的性质和金额，而且要考虑管理层是否调整错报。在D的情况下，应当建议管理层调整财务报表。","id":"q071"},{"chapter":"第2章 审计计划","type":"multi","q":"注册会计师在从性质上确定一项错报是否重大时，需要进行评价。可能影响注册会计师评价的情况包括( )。","options":["错报掩盖收益的变化或其他趋势的程度","错报对遵守债务合同或其他合同条款的影响程度","错报金额是否达到财务报表层次的重要性水平","错报对遵守监管要求的影响程度"],"answer":[0,1,3],"explain":"C中做法属于从数量上评价错报的影响。","id":"q072"},{"chapter":"第4章 审计抽样","type":"single","q":"下列各项中，对误差的定义正确的是。","options":["A公司要求订购单必须事先连续编号，注册会计师进行此项控制测试时将订购单未经过被授权人员签字作为偏差","B公司要求验收部门对已收货的商品编制验收单，注册会计师将未编制验收单的情况作为一项错报","注册会计师核对C公司应收账款明细账与总账，将总账和明细账中金额不符的情况作为错报","注册会计师核对销售商品的发票和账面金额是否相符时，将发票未进行审核的情况作为偏差"],"answer":[2],"explain":"A选项，应将订购单未进行连续编号的情况作为偏差。B选项是控制测试，误差是指偏差而不是错报。D选项是细节测试，误差是指错报，并且应将错报定义为发票和账面金额不符的情况。","id":"q073"},{"chapter":"第4章 审计抽样","type":"single","q":"下列选项中不属于统计抽样的优点的是。","options":["统计抽样能够客观地计量抽样风险","统计抽样有助于注册会计师高效地设计样本，计量所获证据的充分性","统计抽样通过调整样本规模精确地控制风险","统计抽样可能发生额外的成本"],"answer":[3],"explain":"D选项，发生额外的成本不属于一种优点。","id":"q074"},{"chapter":"第4章 审计抽样","type":"single","q":"下列各项中，不直接影响控制测试样本规模的因素是。","options":["可容忍偏差率","注册会计师在评估风险时对相关控制的依赖程度","控制所影响账户的可容忍错报","拟测试总体的预期偏差率"],"answer":[2],"explain":"可容忍错报影响的是细节测试的样本规模。","id":"q075"},{"chapter":"第4章 审计抽样","type":"single","q":"在控制测试中，确定样本规模时一般不需要考虑。","options":["预计总体误差","可容忍误差","可接受的抽样风险","总体变异性"],"answer":[3],"explain":"本题考查的是审计抽样的基本原理和步骤。总体变异性是指总体中金额相差的大小。因为控制测试是测试内部控制是否得到有效执行，得到的结论是“是”或“否”，并不会涉及到金额的问题，所以在确定样本规模是不需要考虑总体变异性。","id":"q076"},{"chapter":"第4章 审计抽样","type":"single","q":"下列关于影响样本规模的因素的说法中，不恰当的是。","options":["总体变异性在控制测试中无需考虑","在既定的可容忍误差下，预计总体误差越大，所需的样本规模越大","抽样单元超过2000个的总体视为大规模总体","无论是统计抽样还是非统计抽样，注册会计师必须对影响样本规模的因素进行量化"],"answer":[3],"explain":"选项D，在非统计抽样中，注册会计师可以只对影响样本规模的因素进行定性的估计，并运用职业判断确定样本规模。","id":"q077"},{"chapter":"第4章 审计抽样","type":"single","q":"X注册会计师在对Y公司主营业务收入进行测试的同时，一并对应收账款进行了测试。假定Y公司2018年12月31日应收账款明细账显示其有2 000户顾客，账面余额为10 000万元。X注册会计师拟通过抽样函证应收账款账面余额，抽取130个样本。样本账户账面余额为500万元，审定后认定的余额为450万元。根据样本结果采用差额估计抽样法推断应收账款的总体余额为万元。","options":["-769.23","9 230.76","-1000.00","9000"],"answer":[1],"explain":"本题考查的是传统变量抽样。样本平均差额=(450-500)/130=-0.3846(万元)；推断的总体差额=-0.3846×2 000=-769.23(万元)；推断的总体实际余额=-769.23 +10 000=9 230.76(万元)。","id":"q078"},{"chapter":"第4章 审计抽样","type":"single","q":"下列有关样本选取的说法中，错误的是。","options":["在选取样本项目时，注册会计师应当使总体中每个样本被选取的概率相等","随机数选样方法在统计抽样和非统计抽样中均适用","随意选样法不能在统计抽样中使用","系统选样法可以在非统计抽样中使用，也可适用于总体随机分布的统计抽样"],"answer":[0],"explain":"不管是使用统计抽样或是非统计抽样，在选取样本项目时，注册会计师都应当使总体中的每个抽样单元都有被选取的机会。","id":"q079"},{"chapter":"第4章 审计抽样","type":"single","q":"以下各项中，表述正确的是。","options":["可容忍误差越小，需选取的样本量越小","预期误差越小，需选取的样本量越大","可信赖程度要求越高，需选取的样本量越大","在控制测试中，样本规模与总体变异性呈正向变动"],"answer":[2],"explain":"选项A，可容忍误差越小，需选取的样本规模越大;选项B，预期误差越小，需选取的样本规模越小;选项D，在控制测试中，无须考虑总体变异性。","id":"q080"},{"chapter":"第4章 审计抽样","type":"single","q":"注册会计师计划检查一个20张支票的样本，以了解其是否按照被审计单位的内部财务控制制度所规定的那样进行会签。在20张支票中发现有一张支票丢失了，则注册会计师的下列做法中正确的是。","options":["按照样本规模为19来评价抽样结果","在评价样本结果时把丢失支票视为一项误差","把这张丢失支票按照其他19张的情况来对待","选取另一张支票并代替这张丢失的支票"],"answer":[1],"explain":"由于支票的丢失属于内部控制存在缺陷，应当视为一种误差，查明原因。","id":"q081"},{"chapter":"第4章 审计抽样","type":"single","q":"审计抽样既可以用于控制测试，又可以用于实质性程序，在下列具体审计程序中，适宜采用审计抽样的是。","options":["询问","细节测试","分析程序","观察"],"answer":[1],"explain":"抽样不适宜用在询问、观察和分析程序上。","id":"q082"},{"chapter":"第4章 审计抽样","type":"single","q":"下列有关抽样风险的说法中，正确的是。","options":["控制测试中的抽样风险包括误受风险和误拒风险","细节测试中的抽样风险包括信赖过度风险和信赖不足风险","抽样风险影响审计效果和效率","注册会计师可以准确地计量和控制抽样风险"],"answer":[2],"explain":"在实施细节测试时，注册会计师关注的是误受风险和误拒风险。在控制测试中的抽样风险则包括信赖过度风险和信赖不足风险，所以选项A和B错误。无论在控制测试还是细节测试中，抽样风险都分为两种：一类影响审计效果，另一类影响审计效率。在使用统计抽样时，注册会计师可以准确地计量和控制抽样风险，在使用非统计抽样时，注册会计师无法量化抽样风险。所以选项D不严谨。","id":"q083"},{"chapter":"第4章 审计抽样","type":"single","q":"下列关于抽样风险与非抽样风险的表述中正确的是。","options":["注册会计师可以通过扩大样本规模消除抽样风险","抽样风险与非抽样风险均可以量化","抽样风险与样本规模呈反向变动关系","统计抽样运用概率论评价样本结果，无需注册会计师进行职业判断"],"answer":[2],"explain":"只要使用审计抽样，抽样风险总会存在，选项A不正确;非抽样风险是由人为错误造成，无法量化，选项B不正确;审计抽样包括统计抽样和非统计抽样，无论何种方法，都要求注册会计师在设计、实施和评价样本时运用职业判断，选项D不正确。","id":"q084"},{"chapter":"第4章 审计抽样","type":"single","q":"存货总金额为500万元，重要性水平为10万元，根据抽样结果推断的差错额为6.5万元，而账户的实际差错额为12万元，这时，注册会计师承受了。","options":["误拒风险","信赖不足风险","误受风险","信赖过度风险"],"answer":[2],"explain":"本题考查的是审计抽样的基本概念。误受风险是指抽样结果表明账户余额不存在重大错报而实际上存在重大错报的可能性。由于重要性水平为10万元，根据抽样结果推断的差错额为6.5万元，而账户的实际差错额为12万元，所以注册会计师承担的是误受风险，故选项C是正确答案。","id":"q085"},{"chapter":"第4章 审计抽样","type":"single","q":"下列抽样风险中，属于注册会计师在细节测试时，最容易导致其发表不恰当审计意见的是。","options":["信赖过度风险","误拒风险","信赖不足风险","误受风险"],"answer":[3],"explain":"选项AC属于控制测试中的抽样风险;细节测试中的抽样风险包括误受风险和误拒风险，其中误受风险影响的是审计效果，容易导致注册会计师发表不恰当的审计意见;误拒风险影响的是审计效率，注册会计师会将不存在重大错报的认为存在重大错报而扩大细节测试的范围，所以会影响审计效率，但一般不会导致发表不恰当的审计意见，故选项D是正确的答案。","id":"q086"},{"chapter":"第4章 审计抽样","type":"multi","q":"在细节测试中，下列项目与样本量呈反向变动关系的有。","options":["可接受的误受风险","可容忍错报","预计总体偏差率","总体变异性"],"answer":[0,1],"explain":"可接受的抽样风险在细节测试中主要指的就是可接受的误受风险，与样本规模成反向变动;可容忍误差在细节测试中就是可容忍错报，与样本规模成反向变动;预计总体误差在细节测试中就是预计总体错报，与样本规模成同向变动;总体变异性是总体的某一特征在各项目之间的差异程度，与样本规模成同向变动。","id":"q087"},{"chapter":"第4章 审计抽样","type":"multi","q":"注册会计师必须事先准确定义构成误差的条件，下列对误差的描述正确的有。","options":["在控制测试中，误差是指控制偏差","在控制测试中，误差是指内部控制的缺陷","在细节测试中，误差就是可容忍错报","在细节测试中，误差是指错报"],"answer":[0,3],"explain":"在控制测试中，注册会计师要仔细定义所要测试的控制及可能出现偏差的情况，在细节测试中，注册会计师要确定哪些情况构成错报。所以在控制测试中，误差是指控制偏差，在细节测试中，误差是指错报。","id":"q088"},{"chapter":"第4章 审计抽样","type":"multi","q":"在对内部控制进行测试时，注册会计师利用非统计抽样的方法对抽样结果进行评价时，下列判断不正确的有。","options":["如果样本偏差率高于可容忍偏差率，则总体可以接受","如果样本偏差率大大低于可容忍偏差率，则总体可以接受","如果样本偏差率低于但接近可容忍偏差率，则总体可以接受","如果样本偏差率低于可容忍偏差率，相差不大也不小，则总体可以接受"],"answer":[0,2,3],"explain":"在非统计抽样中，由于没有可以计量的风险允许限度，但在评价时要考虑该抽样风险因素，所以如果样本偏差率接近于可容忍偏差率，考虑了抽样风险，样本偏差率可能会高于可容忍偏差率，则总体不可以接受;如果样本偏差率低于可容忍偏差率，相差不大也不小，注册会计师应考虑扩大样本规模，进一步收集证据。","id":"q089"},{"chapter":"第4章 审计抽样","type":"multi","q":"有关审计抽样的下列表述中，注册会计师不能认同的有。","options":["审计抽样适用于所有审计程序","统计抽样的产生并不意味着非统计抽样的消亡","统计抽样能够客观地计量抽样风险，并通过调整样本规模精确地控制风险，因此不涉及注册会计师的专业判断","对可信赖程度要求越高，需选取的样本量就应越大"],"answer":[0,2],"explain":"选项A，审计抽样适用于：在控制测试中，控制的运行留下轨迹的;实质性程序中，实施的细节测试。风险评估程序、未留下运行轨迹的控制实施的控制测试程序、在实施实质性分析程序时，注册会计师不适宜使用审计抽样。选项C，不管是统计抽样和非统计抽样，在具体实施的过程中都离不开注册会计师的职业判断。","id":"q090"},{"chapter":"第6章 审计工作底稿","type":"single","q":"A注册会计师对乙公司2018年度财务报表出具审计报告的日期为2019年2月15日，乙公司对外报出财务报表的日期为2019年2月20日。下列在完成审计档案的归整工作后发生的事项中，引起审计工作底稿变动的是。","options":["2019年5月5日，乙公司发生火灾，烧毁一生产车间，导致生产全部停工","2019年5月10日，法院对乙公司涉讼的专利侵权案作出最终判决，乙公司赔偿原告2 000万元。2018年12月31日，该案件尚在审理过程中，由于无法合理估计赔偿金额，乙公司在2018年度财务报表中对这一事项作了充分披露，未确认预计负债","2019年5月15日，A注册会计师知悉乙公司2018年12月31日已存在的、可能导致修改审计报告的舞弊行为","2019年5月20日，乙公司收回一笔2017年已经注销的应收账款，金额为1 000万元"],"answer":[2],"explain":"选项AD是在财务报表报出日后发生的，注册会计师不需采取行动;选项B由于在资产负债表日无法合理估计赔偿金额可以不计提预计负债，并且在财务报表报出日后终审，注册会计师不需要采取行动;选项C属于在第三阶段发现的在资产负债表日前存在的事项，需要采取行动，提请被审计单位修改报表。","id":"q091"},{"chapter":"第6章 审计工作底稿","type":"single","q":"会计师事务所接受委托对被审计单位进行审计并形成了审计工作底稿，下列各方中，拥有其所有权的是。","options":["被审计单位","执行审计工作的注册会计师","会计师事务所","会计师事务所和被审计单位"],"answer":[2],"explain":"根据《质量控制准则第5101号—会计师事务所对执行财务报表审计和审阅、其他鉴证和相关服务业务实施的质量控制》的规定，审计工作底稿的所有权属于会计师事务所。","id":"q092"},{"chapter":"第6章 审计工作底稿","type":"single","q":"在下列关于B公司2018年度财务报表审计业务归档日期的说法中，错误的是。","options":["注册会计师于2019年2月28日完成了审计工作，并于2019年3月10日实际编写完成了对B公司2018年度财务报表的审计报告，所形成的审计工作底稿于2019年4月28日完成归档","注册会计师于2019年2月28日完成了对B公司2018年度财务报表的审计工作，并于3月6日出具了否定意见审计报告。3月9日，会计师事务所根据新的重大情况撤销了审计报告并不再实施进一步审计，相关的审计工作底稿已于2019年5月1日归档","按照时间预算的规划，审计项目组应于2019年3月1日至10日实施对B公司2018年度财务报表的审计工作。3月6日，因发现B公司存在重大舞弊事项后会计师事务所决定不再承接该项审计业务，此时，将已形成的审计工作底稿全部作废","注册会计师于2019年2月1日完成B公司2018年度财务报表审计业务，2019年2月2日将相关工作底稿整理归档"],"answer":[2],"explain":"如果注册会计师未能完成审计业务，审计工作底稿的归档期限为审计业务中止后的60天内，故选项C不正确。","id":"q093"},{"chapter":"第6章 审计工作底稿","type":"single","q":"B注册会计师对乙上市公司2018年度财务报表出具审计报告的日期为2019年2月15日，乙公司对外报出财务报表的日期为2019年2月20日。2019年3月20日审计档案归档。下列对审计工作底稿变动的处理中不正确的是。","options":["2019年3月15日，注册会计师获知乙公司于2018年12月5日大额销售因质量问题，产品于2019年3月12日被退回，注册会计师未追加审计程序，因此也未对原审计工作底稿作出变动","2019年4月1日，B注册会计师知悉乙公司2018年12月31日已存在的、可能导致修改审计报告的舞弊行为，B注册会计师拟在下年度财务报表审计中实施审计程序，不用记录于2018年审计的工作底稿中","2018年11月，客户因使用产品受到人身伤害，以产品质量问题为由向法院提起诉讼要求赔偿损失300万元，2018年12月31日，该案件尚在审理过程中，由于无法合理估计赔偿金额没有计提预计负债，2019年2月16日，法院作出最终判决，赔偿客户损失300万元。注册会计师实施了审计程序获取了新的审计证据，并记录于工作底稿中","2019年3月15日，注册会计师发现原有底稿中有一些编制试算平衡表的编制过程中用的工作草稿，在存档前抽出，还有部分底稿当时因自己的审计任务重时间紧，底稿字迹潦草，注册会计师重新誊写了一份代替原底稿"],"answer":[1],"explain":"选项A在财务报表报出日后发生的事项，注册会计师不需采取行动，不用增加审计程序，所以不涉及变动审计工作底稿;选项B属于在第三阶段发现的在资产负债表日前存在的事项，需要采取行动，提请被审计单位修改报表;选项C因审计报告还未出，属于在审计报告日已经存在的事实，该事实如果被注册会计师在审计报告日前已经获知，可能影响审计报告，可以对审计工作底稿进行变动;工作草稿不可作为工作底稿，在归档前的整理，誊抄不改变原记录信息，选项D的处理正确。","id":"q094"},{"chapter":"第6章 审计工作底稿","type":"single","q":"关于已复核的审计业务，下列事项中，项目质量控制复核人员可不就其形成审计工作底稿的是。","options":["会计师事务所项目质量控制复核政策要求的程序已得到实施","项目质量控制复核在审计报告日或审计报告日之前已完成","项目质量控制复核人员没有注意到任何尚未解决的事项，使其认为项目组作出的重大判断和得出的结论不适当","项目质量控制复核的目的"],"answer":[3],"explain":"项目质量控制复核的目的不必记录于最终的审计工作底稿。","id":"q095"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"在完成审计工作后，会计师事务所应该及时将审计工作底稿规整为最终审计档案，下列不符合归档期限要求的有。","options":["2019年3月10日完成了A公司的审计工作，所形成的审计工作底稿于2019年5月1日归档","在审计B公司过程中发现管理层诚信存在严重问题，于2019年1月4日解除业务约定，将相关的审计工作底稿于2019年2月28日归档","C公司管理层拒绝提供针对管理层责任的声明书，注册会计师于2019年2月28日解除业务约定，并将之前形成的审计工作底稿作废处理","2019年3月15日完成了D公司的审计工作，所形成的审计工作底稿于2019年6月25日归档"],"answer":[2,3],"explain":"如果完成了审计工作，归档期限为审计报告日后60天内，如果未完成审计工作，归档期限为审计业务中止后的60天内。","id":"q096"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"编制的审计工作底稿应当使未曾接触该项审计工作的有经验的专业人士清楚了解审计程序、审计证据和重大审计结论。下列条件中，有经验的专业人士应当具备的有。","options":["了解相关法律法规和审计准则的规定","在会计师事务所长期从事审计工作","了解与被审计单位所处行业相关的会计和审计问题","了解注册会计师的审计过程"],"answer":[0,2,3],"explain":"有经验的专业人士是对下列方面了解的人士：审计过程、相关法律法规和审计准则的规定、被审计单位所处的经营环境、与被审计单位所处行业相关的会计和审计问题。并没有对是否在会计师事务所长期从事审计工作的要求。","id":"q097"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"下列各项中，属于进一步审计程序工作底稿的有。","options":["有关风险评估工作底稿","有关实质性分析程序工作底稿","有关控制测试工作底稿","有关细节测试工作底稿"],"answer":[1,2,3],"explain":"风险评估不属于进一步审计程序。","id":"q098"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"根据审计准则的规定，在记录实施审计程序的性质、时间和范围时，应当记录测试的特定项目或事项的识别特征。在记录识别特征时，下列做法正确的有。","options":["对询问程序，将询问时间作为识别特征","对运用系统抽样的审计程序，将抽样的起点作为识别特征","对被审计单位编制的订购单进行测试，将订购单的日期和编号作为识别特征","对需要选取既定总体内一定金额以上的所有项目进行测试，将金额作为识别特征"],"answer":[2,3],"explain":"选项A，应以“询问的时间、被询问人的姓名及职位”作为识别特征;选项B，应以“样本的来源、抽样的起点及抽样间隔”作为识别特征。","id":"q099"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"注册会计师应当根据具体情况判断某一事项是否属于重大事项，下列各事项中，通常认为属于重大事项的有。","options":["对涉及会计估计、收入确认等方面的会计原则存在不同的理解","在对应收账款进行审计时，通过控制测试了解到控制运行无效，拟将计划的综合性方案改为实质性方案","导致注册会计师出具否定意见的事项","被审计单位拒绝调整的事项，该事项影响利润的盈亏互转"],"answer":[0,1,2,3],"explain":"选项A属于引起特别风险的事项;选项B是修改采取的应对措施的事项;选项D，被审计单位拒绝调整该事项，会导致注册会计师出具否定意见或无法表示意见。","id":"q100"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"关于以电子或其他介质形式存在的审计工作底稿的表述，以下说法中正确的有。","options":["以电子或其他介质形式存在的审计工作底稿，不应与其他纸质形式的审计工作底稿一并归档","以电子或其他介质形式存在的审计工作底稿，应与其他纸质形式的审计工作底稿一并归档","实务中，注册会计师应该单独保存以电子或其他介质形式存在的审计工作底稿","实务中，注册会计师不应该单独保存以电子或其他介质形式存在的审计工作底稿"],"answer":[1,2],"explain":"以电子或其他介质形式存在的审计工作底稿，应与其他纸质形式的审计工作底稿一并归档，同时，单独保存这些以电子或其他介质形式存在的审计工作底稿。","id":"q101"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"甲会计师事务所接受委托对某上市公司2019年中期财务报表进行审计，并按照规定编制规范的审计工作底稿，为实现的目的有。","options":["便于甲会计师事务所接受中国证监会实施的执业质量检查","对审计工作全面记录，作为出具审计报告的基础","作为评价项目组成员业务考核的基础","若涉及诉讼，可作为证据证明注册会计师已经按照相关的规定计划和执行了审计工作"],"answer":[0,1,2,3],"explain":"选项C，审计工作底稿反映整个审计的过程，所以审计工作底稿可以反映项目组成员执行的审计工作，可作为业务考核的基础。","id":"q102"},{"chapter":"第6章 审计工作底稿","type":"multi","q":"下列关于审计工作底稿的相关说法中，错误的有。","options":["由于在审计过程中识别出重大错报并提出审计调整建议，注册会计师重新评估并修改了重要性，并将记录计划阶段评估的重要性的工作底稿删除，代之以记录重新评估的重要性的工作底稿","审计报告日期为2016年4月18日，注册会计师于2016年4月20日将审计报告提交给甲公司管理层，并于2016年6月19日完成审计工作底稿的归档工作","在对审计工作底稿进行归档的过程中，注册会计师对审计工作底稿进行了分类、整理和交叉索引，并签署了审计档案归整工作核对表","注册会计师在审计过程中无法就关联方关系及交易获取充分、适当的审计证据，并因此出具了保留意见审计报告，并将该事项作为重大事项记录在审计工作底稿中"],"answer":[0,1],"explain":"选项A，注册会计师应当记录对重要性做出的修改以及理由，因此应当保留原重要性和重新评估的重要性之间的修改痕迹;选项B，应当在报告日后六十天内将工作底稿归档，即2016年6月17日前。","id":"q103"},{"chapter":"第6章 利用专家","type":"single","q":"有关注册会计师在审计报告中提及专家的工作，下列说法中，正确的是。","options":["如果注册会计师能够对专家的工作获取充分、适当的审计证据，可在无保留意见的审计报告中提及专家的工作","如果注册会计师确定专家的工作不足以实现审计目的，可在无保留意见的审计报告中提及专家的工作","注册会计师不应在无保留意见的审计报告中提及专家的工作，除非法律法规另有规定","如果注册会计师决定明确自身与专家各自对审计报告的责任，应当在无保留意见的审计报告中提及专家的工作"],"answer":[2],"explain":"注册会计师不应在无保留意见的审计报告中提及专家的工作，除非法律法规另有规定，所以选项ABD均不对。","id":"q104"},{"chapter":"第6章 利用专家","type":"single","q":"下列有关专家的胜任能力、专业素质和客观性的说法中，不正确的是。","options":["专家的胜任能力、专业素质和客观性，对评价专家的工作是否适合审计目的具有重大影响","在某些情况下，针对外部专家已知的、与被审计单位存在的任何利益或关系，注册会计师从外部专家获取书面声明可能是适当的","注册会计师应当评价专家是否具有实现审计目的所必需的胜任能力，专业素质和客观性","在评价外部专家的客观性时，注册会计师应根据具体情况考虑是否需要询问可能对外部专家客观性产生不利影响的利益和关系"],"answer":[3],"explain":"在评价外部专家的客观性时，注册会计师应当询问可能对外部专家客观性产生不利影响的利益和关系。","id":"q105"},{"chapter":"第6章 利用专家","type":"single","q":"下列有关注册会计师利用专家工作的说法中不正确的是。","options":["在计划利用专家工作时，对专家的专业胜任能力和客观性进行评价，并考虑专家的工作范围是否可以满足审计的需要","如果项目组成员从未接触过所涉及的事项，通常需要考虑利用专家的工作","如果预期可以获取的其他审计证据的数量较多且质量较高，能够解决注册会计师遇到的相关问题，注册会计师就不会利用专家","如果所涉及事项性质特殊、复杂程度高，且对财务报表的影响重大，注册会计师通常要从职业谨慎的角度出发，考虑利用专家的工作"],"answer":[2],"explain":"如果预期可以获取的其他审计证据的数量较多且质量较高，能够解决注册会计师遇到的相关问题，注册会计师可以考虑不利用专家，而不是绝对不利用专家。","id":"q106"},{"chapter":"第6章 利用专家","type":"single","q":"注册会计师在评价专家的工作是否足以实现审计目的时，下列各项中，不属于评价内容的是。","options":["专家是否熟悉适用的财务报告编制基础的相关规定","专家的工作结果或结论的相关性和合理性，以及与其他审计证据的一致性","专家使用的重要假设和方法在具体情况下的相关性和合理性","专家使用的重要的原始数据的相关性、完整性和准确性"],"answer":[0],"explain":"利用专家工作时，并不要求专家熟悉适用的财务报告编制基础的规定。","id":"q107"},{"chapter":"第6章 利用专家","type":"single","q":"下列有关利用专家工作的说法中，不正确的是。","options":["专家在工作过程中用到的原始数据是从被审计单位内部获得的","专家在工作过程中需要用到大量的原始数据，原始数据是否适合所涉及项目的具体情况直接关系到专家工作的恰当性","注册会计师应当实施相应的审计程序，评价专家工作涉及使用重要的原始数据的相关性、完整性和准确性","当专家的工作涉及使用对专家工作具有重要影响的原始数据时，注册会计师可以通过复核数据的完整性和内在一致性来测试这些数据"],"answer":[0],"explain":"部分原始数据是从被审计单位内部获得的，部分数据来源于外部。","id":"q108"},{"chapter":"第6章 利用专家","type":"single","q":"下列关于专家的说法中，正确的是。","options":["只要是注册会计师的专家，就需要受会计师事务所的质量控制政策和程序的约束","在审计过程中，注册会计师利用的外部专家也属于项目组成员","项目组可以信赖会计师事务所的质量控制制度，除非会计师事务所或者其他机构或人员提供的信息表明其不可信赖","内部专家不需要遵守相关的职业道德要求"],"answer":[2],"explain":"选项AB，内部专家需要遵守会计师事务所的质量控制政策和程序，外部专家不是项目组成员，不受会计师事务所的质量控制政策和程序的约束，参考《中国注册会计师审计准则第1421号——利用专家的工作》应用指南第十一条和十二条;选项D，内部专家需要遵守相关的道德要求(包括独立性)，参考《中国注册会计师审计准则第1421号——利用专家的工作》应用指南第十三条。","id":"q109"},{"chapter":"第6章 利用专家","type":"single","q":"关于利用专家工作，下列说法中正确的是。","options":["注册会计师在特定领域利用专家工作可以减轻其对发表的审计意见承担的责任","外部专家的工作底稿是审计工作底稿的一部分，应当按照质量控制准则的要求及时归档","适用于注册会计师的相关职业道德要求中的保密条款同样适用于专家","外部专家受会计师事务所质量控制政策和程序的约束"],"answer":[2],"explain":"选项A，注册会计师对发表的审计意见独立承担责任，这种责任并不因利用专家的工作而减轻;选项B，除非协议另作安排，外部专家的工作底稿属于外部专家，不是审计工作底稿的一部分;选项D，外部专家不是项目组成员，不受会计师事务所质量控制政策和程序的约束。","id":"q110"},{"chapter":"第6章 利用专家","type":"single","q":"下列有关专家的说法中，错误的是。","options":["专家，即被审计单位的专家","随着审计的进行或环境的变化，可能需要修改之前有关利用专家工作的决定","在评价外部专家的客观性时，应当询问可能对外部专家客观性产生不利影响的利益和关系","注册会计师应当了解专家选择的假设和方法，并根据专家工作的具体情况，评价专家工作涉及使用重要的假设和方法的相关性和合理性"],"answer":[0],"explain":"专家，即注册会计师的专家，是指在会计或审计以外的某一领域具有专长的个人或组织，并且其工作被注册会计师利用，以协助注册会计师获取充分、适当的审计证据。","id":"q111"},{"chapter":"第6章 利用专家","type":"single","q":"下列参与审计业务的人员中，不属于注册会计师的专家的是。","options":["对保险合同进行精算的会计师事务所精算部门人员","受聘于会计师事务所对投资性房地产进行评估的资产评估师","对与企业重组相关的复杂税务问题进行分析的会计师事务所税务部门人员","就复杂会计问题提供建议的会计师事务所技术部门人员"],"answer":[3],"explain":"选项ABC均属于注册会计师的专家;选项D，归根结底没有逃出会计这个圈子，因此不属于注册会计师的专家。","id":"q112"},{"chapter":"第6章 利用专家","type":"single","q":"下列有关注册会计师利用外部专家工作的说法中，正确的是。","options":["注册会计师应当评价专家的胜任能力、专业素质和客观性","专家受会计师事务所按照质量控制准则制定的质量控制政策和程序的约束","外部专家不受适用于注册会计师的相关职业道德要求中的保密条款的约束","外部专家的工作底稿是审计工作底稿的一部分"],"answer":[0],"explain":"选项B，内部专家需要遵守会计师事务所根据质量控制制定的政策和程序，外部专家不受会计师事务所按照质量控制准则制定的质量控制政策和程序的约束;选项C，外部专家需要遵守适用于注册会计师的相关职业道德要求中的保密条款;选项D，当专家是项目组的成员时，专家的工作底稿是审计工作底稿的一部分。除非协议另作安排，外部专家的工作底稿属于外部专家，不是审计工作底稿的一部分。","id":"q113"},{"chapter":"第6章 利用专家","type":"single","q":"下列关于与专家达成一致意见的说法中，不正确的是。","options":["有效的双向沟通有利于将专家工作的性质、时间安排和范围与审计的其他工作整合在一起","适用于注册会计师的相关职业道德要求中的保密条款不适用于专家","适用于注册会计师的相关职业道德要求中的保密条款同样也适用于专家","有效的双向沟通有利于在审计过程中对专家工作的目标进行适当的调整"],"answer":[1],"explain":"与专家达成一致意见适用于注册会计师的相关职业道德要求中的保密条款。","id":"q114"},{"chapter":"第6章 利用专家","type":"single","q":"下列有关注册会计师了解专家的专长领域的说法中，不正确的是。","options":["为了实现审计目的，确定专家工作的性质、范围和目标","评价专家的工作是否足以实现审计目的","注册会计师无法通过审计工作经验了解专家的专长领域","注册会计师可以通过与其他人士讨论的方式了解专家的专长领域"],"answer":[2],"explain":"注册会计师可以凭借审计工作经验或通过与专家及其他有关人士进行讨论的方式，了解专家的专长领域。","id":"q115"},{"chapter":"第6章 利用专家","type":"multi","q":"注册会计师在审计时，利用了专家的工作，针对利用专家工作的下列说法中不正确的有。","options":["无论是对外部专家还是内部专家，注册会计师都应当针对就专家工作的性质、范围和目标达成的一致意见形成书面协议","适用于注册会计师的相关职业道德要求中的保密条款并不适用于专家","由于注册会计师并不具备与专家同等的专业技能，无法对专家选择的假设和方法提出异议，因此无需评价专家工作涉及使用重要的假设和方法的相关性和合理性","在评价外部专家的客观性时，注册会计师应当询问可能对外部专家客观性产生不利影响的利益和关系"],"answer":[0,1,2],"explain":"无论是对外部专家还是内部专家，注册会计师都有必要就专家工作的性质、范围和目标、注册会计师和专家各自的角色与责任以及注册会计师和专家之间沟通的性质、时间安排和范围达成一致意见，并根据需要形成书面协议，并非必须形成书面协议，选项A错误;适用于注册会计师的相关职业道德要求中的保密条款同样也适用于专家，选项B错误;虽然注册会计师不具备与专家同等的专业技能，但注册会计师仍应了解专家选择的假设和方法，评价专家工作涉及使用重要的假设和方法的相关性和合理性，选项C错误。","id":"q116"},{"chapter":"第6章 利用专家","type":"multi","q":"注册会计师在执行某些工作时可能需要利用专家的工作，这些工作包括。","options":["了解被审计单位及其环境","识别和评估重大错报风险","针对评估的财务报表层次风险，确定并实施总体应对措施","针对评估的认定层次风险，设计和实施进一步审计程序，包括控制测试和实质性程序"],"answer":[0,1,2,3],"explain":"除此之外，还包括在对财务报表形成审计意见时，评价已获取的审计证据的充分性和适当性。","id":"q117"},{"chapter":"第6章 利用专家","type":"multi","q":"注册会计师应当评价专家的工作是否足以实现审计目的，具体包括。","options":["专家的工作结果或结论的相关性和合理性","专家的工作结果或结论与其他审计证据的一致性","专家工作涉及使用的所有假设和方法的合理性和相关性","专家工作涉及使用的所有原始数据的相关性、完整性和准确性"],"answer":[0,1],"explain":"选项C，如果专家的工作涉及使用重要的假设和方法，应当评价这些假设和方法在具体情况下的相关性和合理性，并不是针对所有的假设和方法都进行评价;选项D，如果专家的工作涉及使用重要的原始数据，应当评价这些原始数据的相关性、完整性和准确性，并不是针对所有的原始数据都进行评价。","id":"q118"},{"chapter":"第6章 利用专家","type":"multi","q":"下列人员中，需要遵守会计师事务所质量控制政策和程序的有。","options":["关键审计合伙人","审计助理","会计师事务所外部专家","会计师事务所内部专家"],"answer":[0,1,3],"explain":"外部专家不是项目组成员，不受会计师事务所制定的质量控制政策和程序的约束。","id":"q119"},{"chapter":"第6章 利用专家","type":"multi","q":"专家工作会涉及使用重要的假设和方法，对此注册会计师的工作包括。","options":["了解专家选择的假设和方法","根据专家的具体情况，评价专家工作涉及使用重要的假设和方法的相关性和合理性","考虑专家选择的假设和方法与以前期间采用的假设和方法是否一致","考虑专家选择的假设和方法与同行业其他企业采用的假设和方法是否一致"],"answer":[0,1,2],"explain":"虽然注册会计师不具备与专家同等的专业技能，对专家选择的假设和方法提出异议存在一定的困难，但是，注册会计师应当了解专家选择的假设和方法，并根据专家工作的具体情况，评价专家工作涉及使用重要的假设和方法的相关性和合理性。此外，还要考虑专家选择的假设和方法与以前期间采用的假设和方法是否一致。","id":"q120"},{"chapter":"第6章 利用专家","type":"multi","q":"下列各项中，属于评价专家的工作结果的相关性和合理性时要考虑的因素有。","options":["专家的工作结果或结论是否基于适当的期间，并考虑期后事项(如相关)","专家的工作结果或结论是否适当考虑了专家遇到的错误或偏差情况","专家提交其工作结果或结论的方式是否与被审计单位的处理一致","专家的工作结果或结论在使用方面是否有任何保留、限制或约束，如果有，是否对注册会计师的工作产生影响"],"answer":[0,1,3],"explain":"当评价专家的工作结果或结论(无论采取报告还是其他形式)的相关性和合理性时，注册会计师需要考虑的因素可能包括：(1)专家提交其工作结果或结论的方式是否符合专家所在的职业或行业标准;(2)专家的工作结果或结论是否得到清楚地表述，包括提及与注册会计师达成一致的目标，执行工作的范围和运用的标准;(3)专家的工作结果或结论是否基于适当的期间，并考虑期后事项(如相关);(4)专家的工作结果或结论在使用方面是否有任何保留、限制或约束，如果有，是否对注册会计师的工作产生影响;(5)专家的工作结果或结论是否适当考虑了专家遇到的错误或偏差情况。","id":"q121"},{"chapter":"第6章 利用专家","type":"multi","q":"如果确定专家的工作不足以实现审计目的，注册会计师应当。","options":["根据审计范围受限发表非无保留意见","就专家拟执行的进一步工作的性质和范围，与专家达成一致意见","根据具体情况，实施追加的审计程序","解除审计业务"],"answer":[1,2],"explain":"如果确定专家的工作不足以实现审计目的，注册会计师应当采取下列措施之一：①就专家拟执行的进一步工作的性质和范围，与专家达成一致意见;②根据具体情况，实施追加的审计程序。","id":"q122"},{"chapter":"第7章 风险评估","type":"single","q":"以下有关风险评估的说法中，不恰当的是。","options":["风险的识别和评估是审计风险控制流程的起点","了解被审计单位及其环境是必要程序","在风险评估阶段采用审计抽样方法尤为适宜","注册会计师应当考虑在客户接受与保持过程中获取的信息是否与识别重大错报风险相关"],"answer":[2],"explain":"风险评估阶段通常不采用审计抽样方法，选项C不恰当。","id":"q123"},{"chapter":"第7章 风险评估","type":"single","q":"下列有关风险评估的理解中，不正确的是。","options":["了解被审计单位及其环境能够为注册会计师作出职业判断提供重要基础，但并非必要程序","风险评估为确定重要性水平提供了重要的基础，并随着审计工作的进程评估对重要性水平的判断是否仍然适当","评价对被审计单位及其环境了解的程度是否恰当，关键是看注册会计师对被审计单位及其环境的了解是否足以识别和评估财务报表的重大错报风险","注册会计师对被审计单位及其环境了解的程度，要低于管理层为经营管理企业而对被审计单位及其环境需要了解的程度"],"answer":[0],"explain":"了解被审计单位及其环境是必要程序，能够为注册会计师作出职业判断提供重要基础。","id":"q124"},{"chapter":"第7章 风险评估","type":"single","q":"以下审计程序中，不属于风险评估程序的是。","options":["询问","分析程序","监盘","检查"],"answer":[2],"explain":"监盘程序属于实质性程序，选项C不恰当。","id":"q125"},{"chapter":"第7章 风险评估","type":"single","q":"在进行风险评估时，注册会计师通常采用的审计程序是。","options":["将财务报表与其所依据的会计记录相核对","实施分析程序以识别异常的交易或事项，以及对财务报表和审计产生影响的金额、比率和趋势","对应收账款进行函证","以人工方式或使用计算机辅助审计技术，对记录或文件中的数据计算准确性进行核对"],"answer":[1],"explain":"分析程序既可用于风险评估程序和实质性程序，也可用于对财务报表的总体复核。注册会计师实施分析程序有助于识别异常的交易或事项，以及对财务报表和审计产生影响的金额、比率和趋势。","id":"q126"},{"chapter":"第7章 风险评估","type":"single","q":"注册会计师可以向相关人员询问获得对被审计单位及其环境的了解。下列与询问相关的说法中，错误的是。","options":["询问治理层，可能有助于注册会计师理解财务报表的编制环境","询问内部审计人员，可能有助于了解内部控制运行的有效性","询问普通员工，可能有助于评估管理层对内部审计发现的问题是否采取适当的措施","询问法律顾问，可能有助于了解被审计单位对有关法律、法规的遵循情况"],"answer":[2],"explain":"管理层对内部审计发现的问题是否采取适当的措施，应当询问内部审计人员。","id":"q127"},{"chapter":"第7章 风险评估","type":"single","q":"阅读外部信息可能有助于注册会计师了解被审计单位及其环境，下列各项不属于外部信息的是。","options":["相关报纸期刊","证券分析师分析的行业经济情况","银行对被审计单位出具的信用评价","被审计单位签订的销售合同"],"answer":[3],"explain":"外部信息包括证券分析师、银行、评级机构出具的有关被审计单位及其所处行业或市场环境等状况的报告，贸易与经济方面的报纸期刊，法规或金融出版物，以及政府部门或民间组织发布的行业报告和统计数据等。","id":"q128"},{"chapter":"第7章 风险评估","type":"single","q":"下列各项中，不属于项目组内部讨论的内容的是。","options":["项目组成员是否保持了独立性","被审计单位面临的经营风险","财务报表容易发生错报的领域以及发生错报的方式","由于舞弊导致重大错报的可能性"],"answer":[0],"explain":"项目组应当讨论被审计单位面临的经营风险（选项B）、财务报表容易发生错报的领域以及发生错报的方式（选项C），特别是由于舞弊导致重大错报的可能性（选项D）。","id":"q129"},{"chapter":"第7章 风险评估","type":"single","q":"注册会计师了解的被审计单位及其环境的各项因素中，既涉及内部因素也涉及外部因素的是。","options":["对被审计单位财务业绩的衡量和评价","被审计单位的内部控制","被审计单位的性质","相关行业状况、法律环境和监管环境及其他外部因素"],"answer":[0],"explain":"四个选项均属于注册会计师需要了解的被审计单位及其环境的因素，选项BC涉及的是被审计单位的内部因素，选项D是被审计单位的外部因素。","id":"q130"},{"chapter":"第7章 风险评估","type":"single","q":"以下有关了解被审计单位的性质的说法中不恰当的是。","options":["对被审计单位所有权结构的了解有助于注册会计师识别关联方关系并了解被审计单位的决策过程","注册会计师应当了解被审计单位识别关联方的程序，获取被审计单位提供的所有关联方信息，并考虑关联方关系是否已经得到识别，关联方交易是否得到恰当的记录和充分披露","了解被审计单位经营活动有助于注册会计师识别预期在财务报表中反映的主要交易类别、重要账户余额和列报","了解被审计单位筹资活动有助于注册会计师关注被审计单位在经营策略和方向上的重大变化"],"answer":[3],"explain":"了解被审计单位投资活动有助于注册会计师关注被审计单位在经营策略和方向上的重大变化，选项D不恰当。","id":"q131"},{"chapter":"第7章 风险评估","type":"single","q":"在了解被审计单位财务业绩衡量和评价情况时，注册会计师应当关注的信息不包括。","options":["关键财务业绩指标","同期财务业绩比较分析","员工业绩考核与激励性报酬政策","主要子公司的重要融资安排"],"answer":[3],"explain":"选项D属于注册会计师在了解被审计单位性质中的筹资活动时需要关注的内容。","id":"q132"},{"chapter":"第7章 风险评估","type":"single","q":"在下列各项中，不属于内部控制要素的是。","options":["控制风险","控制活动","对控制的监督","控制环境"],"answer":[0],"explain":"内部控制的五要素：(1)控制环境(选项D)；(2)风险评估过程；(3)与财务报告相关的信息系统和沟通；(4)控制活动(选项B)；(5)对控制的监督(选项C)。","id":"q133"},{"chapter":"第7章 风险评估","type":"single","q":"下列关于了解内部控制的说法中，错误的是。","options":["如果认为仅通过实质性程序无法将认定层次的检查风险降至可接受的低水平，应当了解相关的内部控制","针对特别风险，应当了解与该风险相关的控制","如果与经营和合规目标相关的控制与注册会计师实施审计程序时评价或使用的数据相关，则这些控制也可能与审计相关","应当了解所有与财务报告相关的控制"],"answer":[3],"explain":"注册会计师需要了解和评价内部控制只是与财务报表审计相关的内部控制，不需要了解所有与财务报告相关的控制，选项D错误。","id":"q134"},{"chapter":"第7章 风险评估","type":"single","q":"下列有关信息技术的说法中，错误的是。","options":["自动化程序和相关控制能够消除个人凌驾于控制之上的风险","信息技术可以提高对被审计单位的经营业绩及其政策和程序执行情况进行监督的能力","信息技术有利于促进对信息的深入分析","信息技术可以降低控制被规避的风险"],"answer":[0],"explain":"自动化程序和相关控制可能降低了发生无意错误的风险，但是并没有消除个人凌驾于控制之上的风险。","id":"q135"},{"chapter":"第7章 风险评估","type":"single","q":"与信息技术相比，下列不属于人工控制缺点的是。","options":["可能更容易被规避、忽视或凌驾","可能不具有一贯性","可能更容易产生简单错误或失误","信息技术人员可能获得超越其职责范围的数据访问权限"],"answer":[3],"explain":"选项D是信息技术对内部控制产生的特定风险。","id":"q136"},{"chapter":"第7章 风险评估","type":"single","q":"以下有关被审计单位内部控制固有局限性的说法中不恰当的是。","options":["内部控制无论如何有效，都只能为被审计单位实现财务报告目标提供合理保证","如果被审计单位内部行使控制职能的人员素质不适应岗位要求，会影响内部控制功能的正常发挥","被审计单位内部控制的成本效益问题会影响其效能","控制肯定由于两个或更多的人员串通或管理层不当地凌驾于内部控制之上而被规避"],"answer":[3],"explain":"控制可能由于两个或更多的人员串通或管理层不当地凌驾于内部控制之上而被规避，选项D不恰当。","id":"q137"},{"chapter":"第7章 风险评估","type":"single","q":"以下有关控制环境的说法中，错误的是。","options":["控制环境对重大错报风险的评估具有广泛影响","将控制环境与对控制的监督和具体控制活动一并考虑","有效的控制环境不能为注册会计师相信在以前年度所测试的控制将继续有效运行提供基础","控制环境的强弱在很大程度上受治理层的影响"],"answer":[2],"explain":"有效的控制环境能为注册会计师相信在以前年度和期中所测试的控制将继续有效运行提供一定基础。","id":"q138"},{"chapter":"第7章 风险评估","type":"single","q":"被审计单位对控制的监督对内部控制的方面影响最大。","options":["控制是否存在","设计的合理性","控制是否执行","执行的一贯性"],"answer":[3],"explain":"对控制的监督是指被审计单位评价内部控制在一段时间内运行有效性的过程。","id":"q139"},{"chapter":"第7章 风险评估","type":"single","q":"持续监督活动应当贯穿于日常经营活动与常规管理工作。下列活动中属于持续监督活动的是。","options":["审计委员会定期了解财务数据","相应级别的员工复核采购业务流程中控制的执行情况","注册会计师对年度财务报表进行审计","内部审计人员对控制实施风险评估"],"answer":[1],"explain":"选项ACD均不属于日常经营活动与常规管理，而是属于定期或不定期的监督。","id":"q140"},{"chapter":"第7章 风险评估","type":"single","q":"下列选项中，不属于被审计单位的控制活动的是。","options":["定期盘点存货并将盘点记录与会计记录核对","将交易授权、交易记录以及资产保管等职责分配给不同员工","管理层对定期编制的银行存款余额调节表进行复核","对信息技术系统生成的例外报告进行人工干预"],"answer":[2],"explain":"选项A属于实物控制；选项B属于职责分离；选项D属于信息处理，三项均属于控制活动包括的内容，选项C属于对控制的监督。","id":"q141"},{"chapter":"第7章 风险评估","type":"single","q":"注册会计师了解的下列内部控制中，属于检查性控制的是。","options":["在更新采购档案之前必须先有收货报告","开具销售发票前需要查看原始凭证及价格清单","系统将各凭证上的账户号码与会计科目表对比，然后进行一系列的逻辑测试","季度末复核应收账款贷方余额并查找原因"],"answer":[3],"explain":"其他三个选项属于预防性控制。","id":"q142"},{"chapter":"第7章 风险评估","type":"single","q":"下列选项中，可能表明被审计单位存在财务报表层次重大错报风险的是。","options":["被审计单位是一家集团公司，存在众多联营企业和合资企业","被审计单位存在重大关联方交易","被审计单位没有按照规定对应收账款计提坏账准备","被审计单位融资能力受到限制"],"answer":[3],"explain":"选项A，表明长期股权投资项目可能存在重大错报风险；选项B，表明关联方及其关联方交易的披露可能存在重大错报风险；选项C，表明应收账款可能存在重大错报风险；选项D表明可能对被审计单位的持续经营能力产生重大疑虑。","id":"q143"},{"chapter":"第7章 风险评估","type":"single","q":"A注册会计师负责审计甲公司2017年财务报表，下列情形中，最有可能导致A注册会计师不能执行财务报表审计的是。","options":["甲公司管理层没有清晰区分内部控制要素","甲公司管理层没有根据变化的情况修改相关的内部控制","甲公司管理层凌驾于内部控制之上","A注册会计师对甲公司管理层的诚信存在严重疑虑"],"answer":[3],"explain":"选项AB说明甲公司内部控制存在缺陷；选项C管理层凌驾于内部控制之上，注册会计师可以少利用甚至不利用控制测试的结果，通过多做实质性程序来实施审计；选项D的情况可能解除业务约定，从而不能执行财务报表审计。","id":"q144"},{"chapter":"第7章 风险评估","type":"single","q":"下列各项中，属于认定层次重大错报风险的是。","options":["被审计单位治理层和管理层不重视内部控制","被审计单位管理层凌驾于内部控制之上","被审计单位大额应收账款可收回性具有高度不确定性","被审计单位所处行业陷入严重衰退"],"answer":[2],"explain":"选项ABD均属于财务报表层次重大错报风险，选项C与一个特定的项目有关系，属于认定层次重大错报风险。","id":"q145"},{"chapter":"第7章 风险评估","type":"single","q":"下列各项中，注册会计师在判断特别风险时不需要考虑的是。","options":["风险是否涉及重大的关联方交易","风险是否属于舞弊风险","交易的复杂程度","控制对相关风险的抵销效果"],"answer":[3],"explain":"在判断哪些风险是特别风险时，注册会计师不应考虑识别出的控制对相关风险的抵销效果。","id":"q146"},{"chapter":"第7章 风险评估","type":"single","q":"针对仅通过实质性程序无法应对的重大错报风险，下面说法中不恰当的是。","options":["如被审计单位对日常交易采用高度自动化的处理，可能会存在仅通过实质性程序无法应对的重大错报风险","应对仅通过实质性程序无法应对的重大错报风险时，通常采用实质性方案更为适宜","识别出仅通过实质性程序无法应对的重大错报风险，注册会计师应当评价被审计单位针对这些风险设计的控制，并确定其执行情况","如认为仅通过实施实质性程序不能获取充分、适当的审计证据，注册会计师应当考虑依赖的相关控制的有效性，并对其进行了解、评估和测试"],"answer":[1],"explain":"应对仅通过实质性程序无法应对的重大错报风险时，采用综合性方案更为适宜。","id":"q147"},{"chapter":"第7章 风险评估","type":"multi","q":"下列各项中，属于风险识别和评估的作用的有。","options":["考虑会计政策的选择和运用是否恰当","确定在实施分析程序时所使用的预期值","设计和实施进一步审计程序，以将审计风险降至可接受的低水平","评价所获取审计证据的充分性和适当性"],"answer":[0,1,2,3],"explain":"四个选项均正确。","id":"q148"},{"chapter":"第7章 风险评估","type":"multi","q":"注册会计师应当实施下列风险评估程序，以了解被审计单位及其环境。","options":["函证","分析程序","观察","重新计算"],"answer":[1,2],"explain":"注册会计师应当实施下列风险评估程序，以了解被审计单位及其环境：(1)询问管理层和被审计单位内部其他人员；(2)分析程序；(3)观察和检查。","id":"q149"},{"chapter":"第7章 风险评估","type":"multi","q":"下列各项中，属于注册会计师实施风险评估时可以向管理层和财务负责人询问的事项有。","options":["新的竞争对手、主要客户和供应商的流失、新的税收法规的实施以及经营目标或战略变化等","被审计单位最近的财务状况、经营成果和现金流量","所有权结构、组织结构的变化、以及内部控制的变化等","可能影响财务报告的交易和事项，或者目前发生的重大会计处理问题"],"answer":[0,1,2,3],"explain":"注册会计师可以考虑向管理层和财务负责人询问下列事项：(1)管理层所关注的主要问题，如新的竞争对手、主要客户和供应商的流失、新的税收法规的实施以及经营目标或战略的变化等(选项A)；(2)被审计单位最近的财务状况、经营成果和现金流量(选项B)；(3)可能影响财务报告的交易和事项，或者目前发生的重大会计处理问题，如重大的购并事宜等(选项D)；(4)被审计单位发生的其他重要变化，如所有权结构、组织结构的变化，以及内部控制的变化等(选项C)。","id":"q150"},{"chapter":"第7章 风险评估","type":"multi","q":"注册会计师应当要求参与项目组讨论的人员有。","options":["项目合伙人","关键审计人员","聘请的特定领域专家","项目质量控制复核人员"],"answer":[0,1,2],"explain":"项目质量控制复核，是指会计师事务所挑选不参与该业务的人员，在出具报告前，对项目组做出的重大判断和在准备报告时形成的结论做出客观评价的过程。因此项目质量控制复核人员不能参与项目组讨论。","id":"q151"},{"chapter":"第7章 风险评估","type":"multi","q":"以下各项中，属于内部控制要素的有。","options":["控制活动","对控制的监督","控制环境","与财务报告相关的信息系统与沟通"],"answer":[0,1,2,3],"explain":"内部控制包括下列要素：(1)控制环境；(2)风险评估过程；(3)与财务报告相关的信息系统和沟通；(4)控制活动；(5)对控制的监督。","id":"q152"},{"chapter":"第7章 风险评估","type":"multi","q":"下列选项中，属于注册会计师需要了解的被审计单位行业状况的内容的有。","options":["所处行业的市场需求、生产能力和价格竞争","与产品相关的生产技术","总体经济情况","融资的可获得性"],"answer":[0,1],"explain":"选项CD属于其他外部因素。","id":"q153"},{"chapter":"第7章 风险评估","type":"multi","q":"以下有关被审计单位经营风险对重大错报风险的影响的说法中恰当的有。","options":["经营风险的范围比财务报表重大错报风险更广","了解被审计单位的经营风险有助于识别财务报表重大错报风险","多数经营风险最终都会产生财务后果，从而影响财务报表","并非所有的经营风险都会导致重大错报风险"],"answer":[0,1,2,3],"explain":"选项ABCD的说法均正确。","id":"q154"},{"chapter":"第7章 风险评估","type":"multi","q":"下列关于了解被审计单位性质的说法中，错误的有。","options":["对被审计单位的组织结构的了解有助于注册会计师识别关联方关系并了解被审计单位的决策过程","了解被审计单位组织结构的目的是考虑复杂组织结构可能导致的重大错报风险，包括财务报表合并、商誉减值以及长期股权投资核算等问题","了解被审计单位投资活动，有助于注册会计师识别预期在财务报表中反映的主要交易类别、重要账户余额和列报","了解被审计单位经营活动，有助于注册会计师关注被审计单位在经营策略和方向上的重大变化"],"answer":[0,2,3],"explain":"对被审计单位所有权结构的了解，有助于注册会计师识别关联方关系并了解被审计单位的决策过程，选项A错误；了解被审计单位经营活动有助于注册会计师识别预期在财务报表中反映的主要交易类别、重要账户余额和列报，选项C错误；了解被审计单位投资活动，有助于注册会计师关注被审计单位在经营策略和方向上的重大变化，选项D错误。","id":"q155"},{"chapter":"第7章 风险评估","type":"multi","q":"下列对被审计单位及其环境中的相关经营风险的表述，不恰当的有。","options":["所有的经营风险都会导致重大错报风险","不能随环境的变化而做出相应的调整及调整的过程可能导致经营风险","注册会计师有责任识别或评估对财务报表产生影响的所有经营风险","不同的企业面临的经营风险相同"],"answer":[0,2,3],"explain":"多数经营风险最终都会产生财务后果，从而影响财务报表，但并非所有的经营风险都会导致重大错报风险，选项A不恰当；并非所有的经营风险都与财务报表相关，注册会计师没有责任识别或评估对财务报表没有重大影响的经营风险，选项C不恰当；不同的企业可能面临不同的经营风险，这取决于企业经营的性质、所处行业、外部监管环境、企业的规模和复杂程度，选项D不恰当。","id":"q156"},{"chapter":"第7章 风险评估","type":"multi","q":"内部控制是被审计单位为了合理保证，由治理层、管理层和其他人员设计与执行的政策及程序。","options":["对企业章程的遵守","财务报告的可靠性","对法律法规的遵守","经营的效率和效果"],"answer":[1,2,3],"explain":"内部控制的目标是合理保证：(1)财务报告的可靠性；(2)经营的效率和效果；(3)遵守适用的法律法规的要求。","id":"q157"},{"chapter":"第7章 风险评估","type":"multi","q":"下列各项中，注册会计师在判断一项控制单独或连同其他控制是否与审计相关时可能考虑的事项有。","options":["重要性","被审计单位业务的性质，包括组织结构和所有权特征","一项特定控制(单独或连同其他控制)是否以及如何防止或发现并纠正重大错报","内部控制的情况和适用要素"],"answer":[0,1,2,3],"explain":"注册会计师在判断一项控制单独或连同其他控制是否与审计相关时可能考虑下列事项：(1)重要性(选项A)；(2)相关风险的重要程度；(3)被审计单位的规模；(4)被审计单位业务的性质，包括组织结构和所有权特征(选项B)；(5)被审计单位经营的多样性和复杂性；(6)适用的法律法规；(7)内部控制的情况和适用的要素(选项D)；(8)作为内部控制组成部分的系统(包括使用服务机构)的性质和复杂性；(9)一项特定控制(单独或连同其他控制)是否以及如何防止或发现并纠正重大错报(选项C)。","id":"q158"},{"chapter":"第7章 风险评估","type":"multi","q":"在了解内部控制时，下列情形中，注册会计师认为通常适合采用信息技术控制的有。","options":["存在大量、重复发生的交易","存在大额、异常的交易","存在难以定义、预测的错误","存在事先确定并一贯运用的业务规则"],"answer":[0,3],"explain":"信息技术能够对大量、重复发生的交易进行快速的处理，在处理这些数据或者交易时，一贯运用事先确定的业务规则，选项AD正确，选项BC属于人工控制适用的情况。","id":"q159"},{"chapter":"第7章 风险评估","type":"multi","q":"下列导致控制失效的原因中，属于内部控制固有局限性的有。","options":["信息技术出现故障","人员素质不适应岗位要求","出现未预计到的业务","控制可能由于两个或更多的人员串通而被规避"],"answer":[1,2,3],"explain":"选项A与内部控制无关。","id":"q160"},{"chapter":"第7章 风险评估","type":"multi","q":"下列有关控制环境的说法中，正确的有。","options":["控制环境本身能防止或发现并纠正认定层次的重大错报","控制环境的好坏影响注册会计师对财务报表层次重大错报风险的评估","控制环境影响被审计单位内部生成的审计证据的可信赖程度","控制环境影响实质性程序的性质、时间安排和范围"],"answer":[1,2,3],"explain":"控制环境本身并不能防止或发现并纠正各类交易、账户余额和披露的重大错报，注册会计师在评估重大错报风险时，应当将控制环境连同其他内部控制要素产生的影响一并考虑，选项A不正确。","id":"q161"},{"chapter":"第7章 风险评估","type":"multi","q":"在了解控制环境时，注册会计师通常考虑的因素不包括。","options":["信息处理","内部控制的自动化成分","董事会是否独立于管理层","会计信息系统"],"answer":[0,1,3],"explain":"本题题干部分问的是了解控制环境，故选项C包括在需要考虑的因素之内；选项A属于控制活动，选项B属于内部控制的两种控制方式之一，不属于控制环境；选项D是内部控制的要素，不属于控制环境。","id":"q162"},{"chapter":"第7章 风险评估","type":"multi","q":"以下有关注册会计师在对被审计单位组织结构和职权与责任的分配进行了解和评估时，考虑的主要因素可能包括。","options":["在被审计单位内部是否有明确的职责划分，是否将业务授权、业务记录、资产保管和维护以及业务执行的责任尽可能分离","数据处理和管理的职责划分是否合理","是否已针对授权交易建立适当的政策和程序","财务人员是否具备理解和运用会计准则所需的技能"],"answer":[0,1,2],"explain":"选项D，属于注册会计师就被审计单位对胜任能力的重视情况进行了解和评估时考虑的主要因素。","id":"q163"},{"chapter":"第7章 风险评估","type":"multi","q":"注册会计师在对被审计单位整体层面的监督进行了解和评估时，考虑的主要因素可能包括。","options":["被审计单位是否定期评价内部控制","与外部的沟通能够在多大程度上证实内部产生的信息或者指出存在的问题","管理层是否及时纠正控制运行中的偏差","是否存在内部审计部门"],"answer":[0,1,2,3],"explain":"注册会计师在对被审计单位整体层面的监督进行了解和评估时，考虑的主要因素可能包括：(1)被审计单位是否定期评价内部控制；(2)被审计单位人员在履行正常职责时，能够在多大程度上获得内部控制是否有效运行的证据；(3)与外部的沟通能够在多大程度上证实内部产生的信息或者指出存在的问题；(4)管理层是否采纳内部审计人员和注册会计师有关内部控制的建议；(5)管理层是否及时纠正控制运行中的偏差；(6)管理层根据监管机构的报告及建议是否及时采取纠正措施；(7)是否存在协助管理层监督内部控制的职能部门(如内部审计部门)。","id":"q164"},{"chapter":"第7章 风险评估","type":"multi","q":"在对内部控制进行初步评价并进行风险评估后，注册会计师对控制的评价结论可能有。","options":["控制本身的设计是合理的，但没有得到执行","控制本身的设计就是无效的或缺乏必要的控制","控制是运行有效的","所设计的控制单独或连同其他控制能够防止或发现并纠正重大错报，并得到执行"],"answer":[0,1,3],"explain":"选项C属于控制测试，而不是了解内部控制。在识别和了解控制后，注册会计师对控制的评价结论可能是：(1)所设计的控制单独或连同其他控制能够防止或发现并纠正重大错报，并得到执行；(2)控制本身的设计是合理的，但没有得到执行；(3)控制本身的设计就是无效的或缺乏必要的控制。","id":"q165"},{"chapter":"第7章 风险评估","type":"multi","q":"下列各项中，通常属于整体层面控制的有。","options":["应对管理层凌驾于控制之上的控制","信息技术一般控制","信息技术应用控制","对销售和采购交易的控制"],"answer":[0,1],"explain":"选项CD属于业务流程层面的控制。","id":"q166"},{"chapter":"第7章 风险评估","type":"multi","q":"执行穿行测试可获得下列方面的证据。","options":["确认控制是否得到执行","评估控制设计的有效性","确认对业务流程的了解","确认之前所做的书面记录的准确性"],"answer":[0,1,2,3],"explain":"执行穿行测试可获得下列方面的证据：(1)确认对业务流程的了解；(2)确认对重要交易的了解是完整的，即在交易流程中所有与财务报表认定相关的可能发生错报的环节都已识别；(3)确认所获取的有关流程中的预防性控制和检查性控制信息的准确性；(4)评估控制设计的有效性；(5)确认控制是否得到执行；(6)确认之前所做的书面记录的准确性。","id":"q167"},{"chapter":"第7章 风险评估","type":"multi","q":"下列选项中，通常导致财务报表层次重大错报风险的有。","options":["管理层舞弊","出纳舞弊","赊销金额超过授权","未实施恰当的职责分离"],"answer":[0,3],"explain":"选项B和货币资金项目错报相关，选项C和营业收入、应收账款等项目错报相关。","id":"q168"},{"chapter":"第7章 风险评估","type":"multi","q":"在应对仅通过实质性程序无法应对的重大错报风险时，注册会计师应当考虑的主要因素有。","options":["被审计单位是否针对这些风险设计了控制","相关控制是否可以信赖","相关交易是否采用高度自动化的处理","会计政策是否发生变更"],"answer":[0,1,2],"explain":"如果认为仅通过实质性程序获取的审计证据无法将认定层次的重大错报风险降至可接受的低水平，注册会计师应当评价被审计单位针对这些风险设计的控制，并确定其执行情况，选项AB正确。在被审计单位对日常交易采用高度自动化处理的情况下，审计证据可能仅以电子形式存在，其充分性和适当性通常取决于自动化信息系统相关控制的有效性，可能仅通过实施实质性程序不能获取充分、适当审计证据，需执行控制测试，选项C正确。","id":"q169"},{"chapter":"第7章 风险评估","type":"multi","q":"A注册会计师在审计甲公司2017年财务报表，在识别和评估重大错报风险时，A注册会计师可能实施的审计程序有。","options":["评估识别出的风险，并评价其是否更广泛地与财务报表整体相关","考虑识别的错报风险导致财务报表发生重大错报的可能性","考虑识别的错报风险是否重大","将识别的错报风险与认定层次可能发生错报的领域相联系"],"answer":[0,1,2,3],"explain":"选项ABCD均正确。","id":"q170"},{"chapter":"第7章 风险评估","type":"multi","q":"A注册会计师在审计甲公司2017年度财务报表过程中了解和识别的下列事项中，很可能导致特别风险的有。","options":["甲公司并购了乙公司","甲公司依赖高度的主观判断确定了资产减值损失","甲公司本年频繁发生常规交易","甲公司与丙公司发生了重大的债务重组"],"answer":[0,1,3],"explain":"特别风险通常与重大的非常规交易和判断事项有关，选项AD属于非常规交易，选项B属于判断事项，均可能导致特别风险；本年频繁发生的常规交易属于日常经营活动，不涉及非常规交易和判断事项，不易导致特别风险。","id":"q171"},{"chapter":"第7章 风险评估","type":"multi","q":"关于特别风险，注册会计师的做法恰当的有。","options":["如果管理层未能实施控制以恰当应对特别风险，注册会计师应当就此类事项与治理层沟通","注册会计师应当了解被审计单位是否针对该特别风险设计和实施了控制","应当专门针对识别的特别风险实施实质性程序","对于管理层应对特别风险的控制，无论是否信赖，都需要进行测试"],"answer":[0,1,2],"explain":"管理层应对特别风险的控制，不信赖则无需进行测试。","id":"q172"}];
+
+/* ==================== 存储 ==================== */
+const KEY = 'audit_v3';
+let DB = { cards:{}, quiz:{}, time:{ total:0, daily:{} } };
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw){
+    const o = JSON.parse(raw);
+    DB.cards = o.cards || {};
+    DB.quiz = o.quiz || {};
+    DB.time = o.time || { total:0, daily:{} };
+    if(!DB.time.daily) DB.time.daily = {};
+  }
+}catch(e){}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){}
+}
+
+/* ==================== SM-2 ==================== */
+const DAY = 86400000;
+function review(c, g){
+  let ease = typeof c.ease==='number'? c.ease : 2.5;
+  let interval = typeof c.interval==='number'? c.interval : 0;
+  let reps = typeof c.reps==='number'? c.reps : 0;
+  let lapses = typeof c.lapses==='number'? c.lapses : 0;
+  if(g===0){ reps=0; interval=1; ease=Math.max(1.3, ease-0.2); lapses++; }
+  else if(g===1){ reps++; interval = interval===0?1:Math.max(1,Math.round(interval*1.2)); }
+  else{
+    reps++;
+    if(reps===1) interval=1;
+    else if(reps===2) interval=3;
+    else interval=Math.round(interval*ease);
+    ease=Math.min(3.0, ease+0.05);
+  }
+  return {ease, interval, reps, lapses, due:Date.now()+interval*DAY, lastGrade:g};
+}
+const isDue = s => !s || (s.due||0) <= Date.now();
+
+/* ==================== 工具 ==================== */
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function shuffle(a){
+  const r = a.slice();
+  for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; }
+  return r;
+}
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+/* ==================== 导航 ==================== */
+let view = 'home';
+const TITLES = { home:'审计', stats:'统计', memor:'背错点', swipe:'闪卡', quiz:'刷题' };
+
+function go(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+
+  const navKey = (v === 'stats') ? 'stats' : 'home';
+  document.getElementById('nav-home').classList.toggle('on', navKey === 'home');
+  document.getElementById('nav-stats').classList.toggle('on', navKey === 'stats');
+
+  document.getElementById('hdrTitle').textContent = TITLES[v] || '审计';
+  document.getElementById('backBtn').style.display = (v === 'home' || v === 'stats') ? 'none' : 'flex';
+  document.getElementById('hdrSub').textContent = (v === 'home') ? (CARDS.length + ' 卡 · ' + BANK.length + ' 题') : '';
+
+  view = v;
+  if(v==='home') renderHome();
+  if(v==='stats') renderStats();
+  if(v==='memor') buildMemor();
+  if(v==='swipe') buildQueue();
+  if(v==='quiz') buildQuiz();
+  const el = document.getElementById('view-'+v);
+  if(el) el.scrollTop = 0;
+}
+
+/* ==================== 首页 ==================== */
+function renderHome(){
+  let due = 0;
+  CARDS.forEach(c=>{ if(isDue(DB.cards[c.id])) due++; });
+  document.getElementById('dueNum').textContent = due;
+  document.getElementById('hdrSub').textContent = CARDS.length + ' 卡 · ' + BANK.length + ' 题';
+}
+
+function resetAll(){
+  if(!confirm('清空所有闪卡、题目记录和学习时长？')) return;
+  DB = { cards:{}, quiz:{}, time:{ total:0, daily:{} } };
+  save();
+  renderHome();
+  if(view === 'stats') renderStats();
+  alert('已重置');
+}
+
+/* ==================== 统计 ==================== */
+function renderStats(){
+  const t = DB.time || { total:0, daily:{} };
+  const todaySec = (t.daily && t.daily[todayKey()]) || 0;
+  document.getElementById('stToday').textContent = Math.floor(todaySec / 60);
+  document.getElementById('stTotal').textContent = Math.floor((t.total||0) / 60);
+
+  const learned = CARDS.filter(c=>DB.cards[c.id]).length;
+  const quizDone = Object.keys(DB.quiz).filter(k=>DB.quiz[k] && DB.quiz[k].t > 0).length;
+  const denom = CARDS.length + BANK.length;
+  const pct = denom ? Math.round((learned + quizDone) / denom * 100) : 0;
+
+  document.getElementById('stPct').textContent = pct;
+  document.getElementById('barAll').style.width = pct + '%';
+
+  const cardPct = CARDS.length ? Math.round(learned / CARDS.length * 100) : 0;
+  document.getElementById('stCard').textContent = learned + ' / ' + CARDS.length;
+  document.getElementById('barCard').style.width = cardPct + '%';
+
+  const quizPct = BANK.length ? Math.round(quizDone / BANK.length * 100) : 0;
+  document.getElementById('stQuiz').textContent = quizDone + ' / ' + BANK.length;
+  document.getElementById('barQuiz').style.width = quizPct + '%';
+}
+
+/* ==================== 学习时长计时 ==================== */
+let lastTick = Date.now();
+let lastActive = Date.now();
+
+['pointerdown','keydown','touchstart','scroll'].forEach(ev=>{
+  document.addEventListener(ev, ()=>{ lastActive = Date.now(); }, {passive:true, capture:true});
+});
+
+setInterval(()=>{
+  const now = Date.now();
+  const dt = Math.min(now - lastTick, 30000);
+  lastTick = now;
+  if(document.hidden) return;
+  if(now - lastActive > 180000) return;
+  if(dt <= 0) return;
+  if(!DB.time) DB.time = { total:0, daily:{} };
+  if(!DB.time.daily) DB.time.daily = {};
+  DB.time.total = (DB.time.total||0) + dt/1000;
+  const k = todayKey();
+  DB.time.daily[k] = (DB.time.daily[k]||0) + dt/1000;
+  save();
+  if(view === 'stats') renderStats();
+}, 5000);
+
+/* ==================== 背诵 ==================== */
+let mList=[], mIdx=0, mMasked=false, mChap='';
+const MCHAPS = [''].concat(Array.from(new Set(CARDS.map(c=>c.chapter))));
+
+function buildMemor(){
+  renderMChips();
+  mList = CARDS.filter(c=>!mChap || c.chapter===mChap);
+  mIdx = 0;
+  renderMemor();
+}
+
+function renderMChips(){
+  const box = document.getElementById('mChips');
+  box.innerHTML = MCHAPS.map(c=>{
+    const name = c || '全部';
+    const n = c ? CARDS.filter(x=>x.chapter===c).length : CARDS.length;
+    return '<button class="chip '+(c===mChap?'on':'')+'" onclick="setMChap(\''+c+'\')">'+esc(name)+' '+n+'</button>';
+  }).join('');
+}
+
+function setMChap(c){
+  mChap = c;
+  renderMChips();
+  mList = CARDS.filter(x=>!mChap || x.chapter===mChap);
+  mIdx = 0;
+  renderMemor();
+}
+
+function renderMemor(){
+  const box = document.getElementById('mmCard');
+  const idxEl = document.getElementById('mmIdx');
+  if(!mList.length){ box.innerHTML = '<div class="mm-hide">没有内容</div>'; return; }
+  const c = mList[mIdx];
+  idxEl.textContent = (mIdx+1) + ' / ' + mList.length;
+  document.getElementById('mmToggle').textContent = mMasked ? '显示答案' : '遮住答案';
+  box.innerHTML = '<div class="tag">'+esc(c.chapter)+'</div>'+
+    '<div class="q">'+esc(c.q)+'</div>'+
+    (mMasked ? '<div class="mm-hide">答案已遮住 · 点一下显示</div>' : '<div class="a">'+esc(c.a)+'</div>');
+  const btns = document.querySelectorAll('.mmbtn');
+  if(btns.length >= 2){
+    btns[0].disabled = mIdx === 0;
+    btns[1].disabled = mIdx === mList.length-1;
+  }
+}
+
+function toggleMask(){ mMasked = !mMasked; renderMemor(); }
+function mmPrev(){
+  if(mIdx > 0){ mIdx--; renderMemor(); document.getElementById('view-memor').scrollTop = 0; }
+}
+function mmNext(){
+  if(mIdx < mList.length-1){ mIdx++; renderMemor(); document.getElementById('view-memor').scrollTop = 0; }
+}
+
+/* ==================== 闪卡 ==================== */
+let queue=[], qi=0, flipped=false, busy=false, history=[];
+
+function buildQueue(){
+  queue = CARDS.filter(c=>isDue(DB.cards[c.id]));
+  qi=0; flipped=false; busy=false; history=[];
+  renderCard();
+}
+
+function renderCard(){
+  const stage = document.getElementById('stage');
+  const acts = document.getElementById('swActions');
+  const counter = document.getElementById('swCounter');
+  const left = document.getElementById('swLeft');
+  const bar = document.getElementById('swBar');
+  const prevBtn = document.getElementById('swPrev');
+
+  stage.querySelectorAll('.card,.done').forEach(e=>e.remove());
+  prevBtn.disabled = history.length === 0;
+
+  if(!queue.length || qi >= queue.length){
+    counter.textContent=''; left.textContent=''; bar.style.width='100%';
+    acts.style.display='none';
+    const d = document.createElement('div');
+    d.className='done';
+    d.innerHTML = '<div class="big">✓</div><div class="t">今天的卡复习完了</div>'+
+      '<div class="s">间隔重复的关键是不提前刷<br>让脑子适当遗忘，反而记得更牢</div>'+
+      (history.length? '<button class="btn ghost" style="margin-top:22px" onclick="prevCard()">‹ 回看上一张</button>' : '')+
+      '<button class="btn ghost" style="margin-top:12px" onclick="go(\'home\')">返回首页</button>';
+    stage.appendChild(d);
+    return;
+  }
+
+  acts.style.display='flex';
+  counter.textContent = (qi+1) + ' / ' + queue.length;
+  left.textContent = '剩 ' + (queue.length-qi-1) + ' 张';
+  bar.style.width = Math.round(qi/queue.length*100) + '%';
+
+  const c = queue[qi];
+  const el = document.createElement('div');
+  el.className='card'; el.id='card';
+  el.innerHTML = '<div class="tag">'+esc(c.chapter)+'</div>'+
+    '<div class="q">'+esc(c.q)+'</div>'+
+    (flipped? '<div class="a">'+esc(c.a)+'</div>' : '<div class="hint">点击卡片查看答案</div>');
+  stage.appendChild(el);
+  bindDrag(el);
+}
+
+let dr = {on:false,sx:0,sy:0,dx:0,dy:0,moved:false};
+function bindDrag(el){
+  el.addEventListener('pointerdown', e=>{
+    if(busy) return;
+    dr.on=true; dr.moved=false; dr.sx=e.clientX; dr.sy=e.clientY; dr.dx=0; dr.dy=0;
+    el.style.transition='none';
+    try{ el.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  el.addEventListener('pointermove', e=>{
+    if(!dr.on) return;
+    dr.dx = e.clientX-dr.sx; dr.dy = e.clientY-dr.sy;
+    if(Math.abs(dr.dx)>6||Math.abs(dr.dy)>6) dr.moved=true;
+    el.style.transform = 'translate('+dr.dx+'px,'+dr.dy+'px) rotate('+(dr.dx*0.05)+'deg)';
+    document.getElementById('hl').classList.toggle('show', dr.dx<-50 && Math.abs(dr.dx)>Math.abs(dr.dy));
+    document.getElementById('hr').classList.toggle('show', dr.dx>50 && Math.abs(dr.dx)>Math.abs(dr.dy));
+  });
+  el.addEventListener('pointerup', ()=>{
+    if(!dr.on) return;
+    dr.on=false;
+    document.getElementById('hl').classList.remove('show');
+    document.getElementById('hr').classList.remove('show');
+    const dx=dr.dx, dy=dr.dy, ax=Math.abs(dx), ay=Math.abs(dy);
+    if(dy<-90 && ay>ax){ fly(el,1,0,-700); return; }
+    if(ax>90){ fly(el, dx>0?2:0, dx>0?700:-700, dy); return; }
+    el.style.transition='transform .18s ease-out';
+    el.style.transform='translate(0,0) rotate(0deg)';
+    if(!dr.moved){ flipped=!flipped; setTimeout(renderCard,0); }
+  });
+  el.addEventListener('pointercancel', ()=>{
+    dr.on=false; el.style.transition='transform .18s ease-out';
+    el.style.transform='translate(0,0) rotate(0deg)';
+  });
+}
+
+function fly(el,g,tx,ty){
+  busy=true;
+  el.style.transition='transform .2s ease-in';
+  el.style.transform='translate('+tx+'px,'+ty+'px) rotate('+(tx*0.05)+'deg)';
+  setTimeout(()=>commit(g),190);
+}
+function commit(g){
+  const c = queue[qi];
+  if(!c) return;
+  history.push({ cid: c.id, prev: DB.cards[c.id] ? JSON.parse(JSON.stringify(DB.cards[c.id])) : null });
+  DB.cards[c.id] = review(DB.cards[c.id]||{}, g);
+  save();
+  qi++; flipped=false; busy=false;
+  renderCard();
+}
+function prevCard(){
+  if(busy || !history.length) return;
+  const h = history.pop();
+  if(h.prev) DB.cards[h.cid] = h.prev;
+  else delete DB.cards[h.cid];
+  save();
+  if(qi > 0) qi--;
+  flipped = true;
+  busy = false;
+  renderCard();
+}
+function doGrade(g){
+  if(busy) return;
+  const el = document.getElementById('card');
+  if(!el) return;
+  if(g===0) fly(el,0,-700,0);
+  else if(g===1) fly(el,1,0,-700);
+  else fly(el,2,700,0);
+}
+
+/* ==================== 刷题 ==================== */
+const CHAPS = [''].concat(Array.from(new Set(BANK.map(q=>q.chapter))));
+let chap = '';
+let list = [], idx = 0, sel = [], answered = false;
+
+function buildQuiz(){
+  renderChips();
+  list = shuffle(BANK.filter(q=>!chap || q.chapter===chap));
+  idx = 0; sel = []; answered = false;
+  renderQuiz();
+}
+
+function renderChips(){
+  const box = document.getElementById('chips');
+  box.innerHTML = CHAPS.map(c=>{
+    const name = c || '全部';
+    const n = c? BANK.filter(q=>q.chapter===c).length : BANK.length;
+    return '<button class="chip '+(c===chap?'on':'')+'" onclick="setChap(\''+c+'\')">'+esc(name)+' '+n+'</button>';
+  }).join('');
+}
+function setChap(c){
+  chap = c;
+  renderChips();
+  list = shuffle(BANK.filter(q=>!chap || q.chapter===chap));
+  idx=0; sel=[]; answered=false;
+  renderQuiz();
+  document.getElementById('view-quiz').scrollTop = 0;
+}
+
+function renderQuiz(){
+  const box = document.getElementById('quizBody');
+
+  if(!list.length || idx >= list.length){
+    const doneN = Object.keys(DB.quiz).filter(k=>DB.quiz[k] && DB.quiz[k].t>0).length;
+    let r=0,t=0;
+    Object.keys(DB.quiz).forEach(k=>{ r+=DB.quiz[k].r||0; t+=DB.quiz[k].t||0; });
+    box.innerHTML = '<div class="done"><div class="big">'+(t?Math.round(r/t*100):0)+'<span class="u">%</span></div>'+
+      '<div class="t">本轮完成</div>'+
+      '<div class="s">题库共 '+BANK.length+' 道，已练过 '+doneN+' 道<br>累计答对 '+r+' / '+t+' 题</div>'+
+      '<button class="btn" onclick="buildQuiz()">再来一轮</button>'+
+      '<button class="btn ghost" onclick="go(\'home\')">返回首页</button></div>';
+    return;
+  }
+
+  const q = list[idx];
+  let h = '<div class="qmeta"><span>第 '+(idx+1)+' / '+list.length+' 题</span>'+
+    '<span>'+esc(q.chapter)+' · '+(q.type==='multi'?'多选':'单选')+'</span></div>';
+  h += '<div class="qtext">'+esc(q.q)+'</div>';
+
+  q.options.forEach((o,i)=>{
+    let cls = 'opt';
+    if(answered){
+      if(q.answer.indexOf(i)>=0) cls += ' ok';
+      else if(sel.indexOf(i)>=0) cls += ' no';
+    } else if(sel.indexOf(i)>=0){
+      cls += ' sel';
+    }
+    h += '<div class="'+cls+'" onclick="pick('+i+')"><span class="k">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></div>';
+  });
+
+  if(answered){
+    const ok = sel.length===q.answer.length && sel.every(i=>q.answer.indexOf(i)>=0);
+    h += '<div class="exp"><span class="rs '+(ok?'ok':'no')+'">'+
+      (ok?'✓ 答对了':'✗ 答错了 · 正确答案 '+q.answer.map(i=>'ABCD'[i]).join(''))+'</span>'+
+      esc(q.explain||'（本题暂无解析）')+'</div>';
+    h += '<button class="btn" onclick="nextQ()">'+(idx+1>=list.length?'查看结果':'下一题')+'</button>';
+  } else if(q.type==='multi'){
+    h += '<div style="text-align:center;font-size:11px;color:var(--muted);padding:10px 0">已选 '+sel.length+' 项 · 多选题需选全才计分</div>';
+    h += '<button class="btn" onclick="submitQ()">确认答案</button>';
+  }
+  box.innerHTML = h;
+}
+
+function pick(i){
+  if(answered) return;
+  const q = list[idx];
+  if(q.type==='single'){ sel=[i]; submitQ(); return; }
+  const p = sel.indexOf(i);
+  if(p>=0) sel.splice(p,1); else sel.push(i);
+  renderQuiz();
+}
+
+function submitQ(){
+  if(answered) return;
+  if(!sel.length) return;
+  const q = list[idx];
+  answered = true;
+  const ok = sel.length===q.answer.length && sel.every(i=>q.answer.indexOf(i)>=0);
+  const rec = DB.quiz[q.id] || {r:0,t:0};
+  rec.t = (rec.t||0)+1;
+  if(ok) rec.r = (rec.r||0)+1;
+  DB.quiz[q.id] = rec;
+  save();
+  renderQuiz();
+}
+
+function nextQ(){
+  idx++; sel=[]; answered=false;
+  renderQuiz();
+  document.getElementById('view-quiz').scrollTop = 0;
+}
+
+/* ==================== 启动 ==================== */
+renderHome();
+document.addEventListener('contextmenu', e=>e.preventDefault());
+
+/* 点击反馈：手机端轻微震动一下，PC 无影响 */
+document.addEventListener('click', function(e){
+  var el = e.target && e.target.closest
+    ? e.target.closest('button,.act,.opt,.chip,.btn,.mmbtn,.prevbtn,.mm-toggle,.card,.backbtn')
+    : null;
+  if(el && navigator.vibrate){ try{ navigator.vibrate(8); }catch(_){} }
+}, false);
+</script>
+</body>
+</html>
